@@ -2756,7 +2756,8 @@ $pb = New-Object SysOpt.SoProgress
 $pb.Dock = 'Top'; $pb.Height = P 4
 $statusBtns = New-Flow 'Right' 'RightToLeft'
 $statusBtns.WrapContents = $false; $statusBtns.Padding = New-Object Windows.Forms.Padding(0, (P 8), 0, 0)
-$btnStop = New-SoBtn 'secondary' $Gl.Stop; $btnStop.Enabled = $false
+# Το «Διακοπή» φαίνεται μόνο όσο τρέχει κάποια εργασία (Set-Busy)
+$btnStop = New-SoBtn 'secondary' $Gl.Stop; $btnStop.Visible = $false
 $btnLogToggle = New-SoBtn 'ghost' $Gl.Log
 $statusBtns.Controls.AddRange(@($btnStop, $btnLogToggle))
 $lblStatus = New-Lbl 'f:ui muted'
@@ -2783,7 +2784,42 @@ $tbLog.Multiline = $true; $tbLog.ReadOnly = $true; $tbLog.ScrollBars = 'Vertical
 $logHost = New-InputHost $tbLog 0
 $logHost.Tag = 'log'; $logHost.Dock = 'Fill'; $logHost.Margin = New-Object Windows.Forms.Padding(0)
 $logHost.Padding = New-Object Windows.Forms.Padding((P 10), (P 8), (P 4), (P 6))
-$drawer.Controls.Add($logHost); $drawer.Controls.Add($drawerHead); $drawer.Controls.Add((New-Line 'Top'))
+# Λαβή στο πάνω άκρο: σύρσιμο προς τα πάνω/κάτω αλλάζει το ύψος της καταγραφής
+$drawerGrip = New-Object Windows.Forms.Panel
+$drawerGrip.Dock = 'Top'; $drawerGrip.Height = P 8; $drawerGrip.Tag = 'grip'; $drawerGrip.Cursor = [Windows.Forms.Cursors]::SizeNS
+$script:gripDrag = $null; $script:gripHover = $false
+$drawerGrip.add_Paint({
+    param($s, $e)
+    $T = $script:Theme
+    $g = $e.Graphics
+    $c = if ($script:gripHover -or $script:gripDrag) { $T.AccentFg } else { $T.Border }
+    $pen = New-Object Drawing.Pen($c, [math]::Max(1, [int]$script:S))
+    $g.DrawLine($pen, 0, 0, $s.Width, 0)
+    # Τρεις κουκκίδες στη μέση: δείχνουν ότι η γραμμή σύρεται
+    $br = New-Object Drawing.SolidBrush($(if ($script:gripHover -or $script:gripDrag) { $T.AccentFg } else { $T.Muted }))
+    $d = [math]::Max(2, (P 3)); $cx = [int]($s.Width / 2); $cy = [int](($s.Height - $d) / 2) + 1
+    foreach ($k in -1..1) { $g.FillEllipse($br, $cx + $k * (P 8) - [int]($d / 2), $cy, $d, $d) }
+    $br.Dispose(); $pen.Dispose()
+})
+$drawerGrip.add_MouseEnter({ $script:gripHover = $true; $drawerGrip.Invalidate() })
+$drawerGrip.add_MouseLeave({ $script:gripHover = $false; $drawerGrip.Invalidate() })
+$drawerGrip.add_MouseDown({
+    param($s, $e)
+    if ($e.Button -eq 'Left') { $script:gripDrag = @{ Y = [Windows.Forms.Cursor]::Position.Y; H = $drawer.Height }; $drawerGrip.Invalidate() }
+})
+$drawerGrip.add_MouseMove({
+    if (-not $script:gripDrag) { return }
+    Set-DrawerHeight ($script:gripDrag.H + $script:gripDrag.Y - [Windows.Forms.Cursor]::Position.Y)
+})
+$drawerGrip.add_MouseUp({ $script:gripDrag = $null; $drawerGrip.Invalidate() })
+$drawer.Controls.Add($logHost); $drawer.Controls.Add($drawerHead); $drawer.Controls.Add($drawerGrip)
+
+# Ύψος καταγραφής: τουλάχιστον λίγες γραμμές, και πάντα μένει χώρος για τη σελίδα από πάνω
+function Set-DrawerHeight([int]$h) {
+    $max = $main.ClientSize.Height - $statusBar.Height - (P 200)
+    $h = [math]::Max((P 130), [math]::Min($h, $max))
+    if ($drawer.Height -ne $h) { $drawer.Height = $h }
+}
 
 $pagesHost = New-Object Windows.Forms.Panel
 $pagesHost.Dock = 'Fill'
@@ -3072,6 +3108,8 @@ $TitleKeys = 'nav.home', 'nav.clean', 'nav.repair', 'nav.big', 'nav.hist', 'nav.
 $pagesHost.Controls.AddRange($Pages)
 
 $main.Controls.Add($pagesHost); $main.Controls.Add($drawer); $main.Controls.Add($statusBar)
+# Όταν το παράθυρο μικραίνει, η καταγραφή δεν «τρώει» τη σελίδα
+$main.add_Resize({ if ($drawer.Visible) { Set-DrawerHeight $drawer.Height } })
 $form.Controls.Add($main); $form.Controls.Add($side)
 
 # ============================================================
@@ -3354,7 +3392,7 @@ function Set-Busy([bool]$b) {
     }
     foreach ($r in (Get-AllRows)) { $r.Locked = $b }
     foreach ($g in $GroupRow.Values) { $g.Locked = $b }
-    $btnStop.Enabled = $b
+    $btnStop.Enabled = $b; $btnStop.Visible = $b
 }
 
 function Save-Settings {
@@ -3373,6 +3411,7 @@ function Save-Settings {
             MinMB        = [int]$numMin.Value
             Recycle      = $chkRecycle.Checked
             LogOpen      = $drawer.Visible
+            LogHeight    = [int]($drawer.Height / $script:S)
             Window       = [ordered]@{ X = $wb.X; Y = $wb.Y; W = $wb.Width; H = $wb.Height; Max = ($form.WindowState -eq 'Maximized') }
         }
         $data | ConvertTo-Json | Set-Content -LiteralPath $SettingsPath -Encoding UTF8
@@ -3382,6 +3421,8 @@ function Save-Settings {
 function Start-Worker([string]$mode, [string[]]$ids) {
     $sync.Mode = $mode
     $sync.Items = $ids
+    # Ενέργειες του χρήστη ανοίγουν την καταγραφή. Η ανάγνωση δίσκων (εκκίνηση/Διαγνωστικά) όχι.
+    if ($mode -ne 'disks') { Set-LogOpen $true }
     $sync.Cancel = $false
     $sync.ProjectsRoot = $tbProj.Text
     $sync.KillList = $tbKill.Text
@@ -3743,6 +3784,7 @@ function Apply-ThemeTo($parent) {
             'log'   { $ch.BackColor = $T.LogBg }
             'line'  { $ch.BackColor = $T.Border }
             'chart' { $ch.BackColor = $T.Surface; $ch.Invalidate() }
+            'grip'  { $ch.Invalidate() }
         }
         Apply-ThemeTo $ch
     }
@@ -3879,6 +3921,7 @@ function Show-Page([int]$i) {
 }
 
 function Set-LogOpen([bool]$open) {
+    if ($open) { Set-DrawerHeight $drawer.Height }
     $drawer.Visible = $open
     if ($open) { $tbLog.SelectionStart = $tbLog.TextLength; $tbLog.ScrollToCaret() }
 }
@@ -4139,6 +4182,7 @@ $btnLogFile.add_Click({
 })
 $btnStop.add_Click({
     $sync.Cancel = $true
+    $btnStop.Enabled = $false
     Add-LogLine (L 'log.stop')
 })
 
@@ -4450,6 +4494,7 @@ $notify.add_BalloonTipClosed({ $notify.Visible = $false })
 $form.add_Activated({ if ($notify.Visible) { $notify.Visible = $false } })
 
 $form.add_Shown({
+    if ($Settings -and $Settings.LogHeight) { Set-DrawerHeight (P ([int]$Settings.LogHeight)) }
     Set-LogOpen ([bool]($Settings -and $Settings.LogOpen))
     Add-LogLine (L 'log.ready')
     # Υγεία δίσκων για την κάρτα της Αρχικής (διαρκεί 1-2 δευτερόλεπτα)
