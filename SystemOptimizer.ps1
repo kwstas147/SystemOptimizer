@@ -90,7 +90,7 @@ $sync = [hashtable]::Synchronized(@{
 $LangCore = @'
 $Str = @{
   el = @{
-    'grp.win' = 'Windows'; 'grp.ide' = 'IDE & Επεξεργαστές κώδικα'; 'grp.dev' = 'Εργαλεία ανάπτυξης'
+    'grp.win' = 'Windows'; 'grp.repair' = 'Επισκευή & Συντήρηση'; 'grp.ide' = 'IDE & Επεξεργαστές κώδικα'; 'grp.dev' = 'Εργαλεία ανάπτυξης'
     'grp.web' = 'Φυλλομετρητές'; 'grp.app' = 'Εφαρμογές'; 'grp.custom' = 'Δικοί μου φάκελοι'
     'lang.button' = 'English'
     'theme.toDark' = '☾  Σκοτεινό θέμα'; 'theme.toLight' = '☀  Φωτεινό θέμα'
@@ -150,6 +150,29 @@ $Str = @{
     'confirm.tasks' = "Θα εκτελεστούν οι παρακάτω εργασίες:`n`n{0}`n{1}`n`nΣυνέχεια;"; 'confirm.title' = 'Επιβεβαίωση'
     'warn.kill' = '⚠ Οι εφαρμογές της λίστας θα κλείσουν ΧΩΡΙΣ αποθήκευση.'
     'warn.dism' = '⚠ Το DISM διαρκεί 10-20 λεπτά.'
+    'warn.repair' = '⚠ Οι εργασίες επισκευής δεν ελευθερώνουν χώρο. Το DISM RestoreHealth και το SFC διαρκούν έως 30 λεπτά το καθένα και δεν διακόπτονται στη μέση.'
+    'warn.hiber' = '⚠ Απενεργοποιούνται η αδρανοποίηση και η γρήγορη εκκίνηση (επαναφορά: powercfg /hibernate on).'
+    'warn.net' = '⚠ Η επαναφορά δικτύου θέλει επανεκκίνηση. Χάνονται στατικές IP και χειροκίνητες ρυθμίσεις DNS.'
+    'note.dism' = '{0} πακέτα προς αφαίρεση, συνιστάται: {1}'
+    'done.restart' = '⚠ Κάντε επανεκκίνηση του υπολογιστή για να ισχύσει η επαναφορά δικτύου.'
+    'done.disks' = 'Δίσκοι: {0}.'
+    'nav.diag' = 'Διαγνωστικά'
+    'diag.diskTitle' = 'Υγεία δίσκων'
+    'diag.diskHint' = 'Οι τιμές έρχονται από τα S.M.A.R.T. των δίσκων. Φθορά: πόσο από τη ζωή του SSD έχει καταναλωθεί (0% = καινούργιος). «-»: ο δίσκος ή ο driver δεν αναφέρει την τιμή, κάτι συνηθισμένο σε USB δίσκους και RAID.'
+    'btn.diskRefresh' = 'Ανανέωση'
+    'col.disk' = 'Δίσκος'; 'col.dtype' = 'Τύπος'; 'col.health' = 'Κατάσταση'; 'col.wear' = 'Φθορά'
+    'col.temp' = 'Θερμοκρασία'; 'col.hours' = 'Ώρες λειτουργίας'; 'col.errors' = 'Μη διορθωμένα σφάλματα'
+    'health.ok' = 'Υγιής'; 'health.warn' = 'Προειδοποίηση'; 'health.bad' = 'Μη υγιής'
+    'temp.fmt' = '{0} °C (μέγ. {1} °C)'
+    'diag.toolsTitle' = 'Αναφορές & έλεγχοι'
+    'diag.toolsHint' = 'Ανοίγουν δικά τους παράθυρα ή αναφορές. Δεν αλλάζουν ρυθμίσεις.'
+    'btn.battery' = 'Αναφορά μπαταρίας'; 'btn.memtest' = 'Έλεγχος μνήμης RAM'
+    'tip.battery' = 'powercfg /batteryreport: αναφορά HTML με τη χωρητικότητα σχεδιασμού, την τωρινή πλήρη χωρητικότητα (φθορά), τους κύκλους φόρτισης και το ιστορικό χρήσης της μπαταρίας.'
+    'tip.memtest' = 'Windows Memory Diagnostic (mdsched): ελέγχει τη RAM κατά την επανεκκίνηση.'
+    'msg.noBattery' = 'Δεν βρέθηκε μπαταρία σε αυτόν τον υπολογιστή.'
+    'msg.batteryFail' = 'Η αναφορά μπαταρίας δεν δημιουργήθηκε (κωδικός {0}).'
+    'msg.memtest' = "Ο έλεγχος της μνήμης γίνεται κατά την επανεκκίνηση και διαρκεί 10-20 λεπτά.`n`nΘα ανοίξει το «Διαγνωστικό μνήμης των Windows», όπου διαλέγετε «Επανεκκίνηση τώρα» (αποθηκεύστε πρώτα τη δουλειά σας) ή «Έλεγχος στην επόμενη εκκίνηση».`n`nΤο αποτέλεσμα εμφανίζεται ως ειδοποίηση μετά τη σύνδεση και στο Event Viewer (Αρχεία καταγραφής Windows > Σύστημα, προέλευση MemoryDiagnostics-Results)."
+    'log.battery' = 'Αναφορά μπαταρίας: {0}'
     'warn.wsl' = '⚠ Το WSL θα κλείσει. Κλείστε πρώτα το Docker Desktop.'
     'warn.winold' = '⚠ Μετά τη διαγραφή του Windows.old δεν γίνεται επιστροφή στην προηγούμενη έκδοση Windows.'
     'warn.custom' = '⚠ Τα περιεχόμενα των δικών σας φακέλων διαγράφονται οριστικά.'
@@ -169,6 +192,22 @@ $Str = @{
     'w.cleanmgrExit' = '  cleanmgr: κωδικός εξόδου {0}'
     'w.dism' = '  DISM /StartComponentCleanup - υπομονή, 10-20 λεπτά...'
     'w.dismCode' = '  ΠΡΟΕΙΔΟΠΟΙΗΣΗ: το DISM επέστρεψε κωδικό {0}'
+    'w.stillRunning' = '  ... σε εξέλιξη ({0} λεπτά)'
+    'w.toolCode' = '  ΠΡΟΕΙΔΟΠΟΙΗΣΗ: το {0} επέστρεψε κωδικό {1}'
+    'w.details' = '  Λεπτομέρειες: {0}'
+    'w.dismRestore' = '  DISM /RestoreHealth - υπομονή, 10-30 λεπτά...'
+    'w.dismRestoreFail' = '  Ελέγξτε τη σύνδεση στο Internet (χρειάζεται το Windows Update). Λεπτομέρειες: {0}'
+    'w.sfc' = '  sfc /scannow - υπομονή, 10-20 λεπτά...'
+    'w.chkdsk' = '  chkdsk {0} /scan - online έλεγχος του συστήματος αρχείων...'
+    'w.chkdsk0' = '  chkdsk: δεν βρέθηκαν προβλήματα.'
+    'w.chkdsk1' = '  chkdsk: βρέθηκαν σφάλματα και διορθώθηκαν.'
+    'w.chkdsk3' = '  chkdsk: βρέθηκαν σφάλματα που θέλουν επανεκκίνηση. Από γραμμή εντολών Διαχειριστή: chkdsk {0} /spotfix και μετά επανεκκίνηση.'
+    'w.defragMedia' = '  Δίσκος {0}: {1}'
+    'w.defrag' = '  defrag {0} /O - βελτιστοποίηση ανάλογα με τον τύπο του δίσκου...'
+    'w.defragOk' = '  defrag: η βελτιστοποίηση ολοκληρώθηκε.'
+    'w.hiberOff' = '  Η αδρανοποίηση απενεργοποιήθηκε και το hiberfil.sys διαγράφηκε.'
+    'w.netRestart' = '  Η επαναφορά δικτύου ολοκληρώθηκε. Κάντε επανεκκίνηση για να ισχύσει.'
+    'w.diskScan' = 'Ανάγνωση της υγείας των δίσκων...'
     'w.killed' = '  Τερματίστηκε: {0}'; 'w.notRunning' = '  Δεν εκτελείται: {0}'
     'w.noWinOld' = '  Δεν υπάρχει φάκελος Windows.old.'
     'w.svcStop' = '  Διακοπή υπηρεσιών wuauserv, bits'; 'w.svcStart' = '  Οι υπηρεσίες επανεκκινήθηκαν'
@@ -196,7 +235,7 @@ $Str = @{
     'about.license' = 'Άδεια MIT...'; 'about.close' = 'Κλείσιμο'; 'about.licenseTitle' = 'Άδεια χρήσης (MIT)'
   }
   en = @{
-    'grp.win' = 'Windows'; 'grp.ide' = 'IDEs & code editors'; 'grp.dev' = 'Developer tools'
+    'grp.win' = 'Windows'; 'grp.repair' = 'Repair & maintenance'; 'grp.ide' = 'IDEs & code editors'; 'grp.dev' = 'Developer tools'
     'grp.web' = 'Browsers'; 'grp.app' = 'Apps'; 'grp.custom' = 'My folders'
     'lang.button' = 'Ελληνικά'
     'theme.toDark' = '☾  Dark theme'; 'theme.toLight' = '☀  Light theme'
@@ -256,6 +295,29 @@ $Str = @{
     'confirm.tasks' = "The following tasks will run:`n`n{0}`n{1}`n`nContinue?"; 'confirm.title' = 'Confirm'
     'warn.kill' = '⚠ The listed apps will be closed WITHOUT saving.'
     'warn.dism' = '⚠ DISM takes 10-20 minutes.'
+    'warn.repair' = '⚠ Repair tasks do not free space. DISM RestoreHealth and SFC take up to 30 minutes each and cannot be stopped halfway.'
+    'warn.hiber' = '⚠ Hibernation and Fast Startup will be turned off (undo: powercfg /hibernate on).'
+    'warn.net' = '⚠ The network reset needs a restart. Static IPs and manual DNS settings are lost.'
+    'note.dism' = '{0} reclaimable packages, cleanup recommended: {1}'
+    'done.restart' = '⚠ Restart the computer for the network reset to take effect.'
+    'done.disks' = 'Drives: {0}.'
+    'nav.diag' = 'Diagnostics'
+    'diag.diskTitle' = 'Drive health'
+    'diag.diskHint' = 'Values come from the drives'' S.M.A.R.T. data. Wear: how much of the SSD''s life has been used (0% = new). "-": the drive or its driver does not report the value, which is common for USB drives and RAID.'
+    'btn.diskRefresh' = 'Refresh'
+    'col.disk' = 'Drive'; 'col.dtype' = 'Type'; 'col.health' = 'Status'; 'col.wear' = 'Wear'
+    'col.temp' = 'Temperature'; 'col.hours' = 'Power-on hours'; 'col.errors' = 'Uncorrected errors'
+    'health.ok' = 'Healthy'; 'health.warn' = 'Warning'; 'health.bad' = 'Unhealthy'
+    'temp.fmt' = '{0} °C (max {1} °C)'
+    'diag.toolsTitle' = 'Reports & checks'
+    'diag.toolsHint' = 'They open their own windows or reports. No settings are changed.'
+    'btn.battery' = 'Battery report'; 'btn.memtest' = 'RAM test'
+    'tip.battery' = 'powercfg /batteryreport: HTML report with the design capacity, the current full charge capacity (wear), cycle count and battery usage history.'
+    'tip.memtest' = 'Windows Memory Diagnostic (mdsched): tests the RAM during a restart.'
+    'msg.noBattery' = 'No battery was found on this computer.'
+    'msg.batteryFail' = 'The battery report was not created (code {0}).'
+    'msg.memtest' = "The memory test runs during a restart and takes 10-20 minutes.`n`nWindows Memory Diagnostic will open, where you choose ""Restart now"" (save your work first) or ""Check the next time I start"".`n`nThe result is shown as a notification after you sign in, and in Event Viewer (Windows Logs > System, source MemoryDiagnostics-Results)."
+    'log.battery' = 'Battery report: {0}'
     'warn.wsl' = '⚠ WSL will be shut down. Quit Docker Desktop first.'
     'warn.winold' = '⚠ After deleting Windows.old you cannot roll back to the previous Windows version.'
     'warn.custom' = '⚠ The contents of your own folders are deleted permanently.'
@@ -275,6 +337,22 @@ $Str = @{
     'w.cleanmgrExit' = '  cleanmgr: exit code {0}'
     'w.dism' = '  DISM /StartComponentCleanup - please wait, 10-20 minutes...'
     'w.dismCode' = '  WARNING: DISM returned code {0}'
+    'w.stillRunning' = '  ... still running ({0} min)'
+    'w.toolCode' = '  WARNING: {0} returned code {1}'
+    'w.details' = '  Details: {0}'
+    'w.dismRestore' = '  DISM /RestoreHealth - please wait, 10-30 minutes...'
+    'w.dismRestoreFail' = '  Check your Internet connection (Windows Update is needed). Details: {0}'
+    'w.sfc' = '  sfc /scannow - please wait, 10-20 minutes...'
+    'w.chkdsk' = '  chkdsk {0} /scan - online file system check...'
+    'w.chkdsk0' = '  chkdsk: no problems found.'
+    'w.chkdsk1' = '  chkdsk: errors were found and fixed.'
+    'w.chkdsk3' = '  chkdsk: found errors that need a restart. From an Administrator command prompt: chkdsk {0} /spotfix, then restart.'
+    'w.defragMedia' = '  Drive {0}: {1}'
+    'w.defrag' = '  defrag {0} /O - optimizing for the drive type...'
+    'w.defragOk' = '  defrag: optimization completed.'
+    'w.hiberOff' = '  Hibernation turned off and hiberfil.sys deleted.'
+    'w.netRestart' = '  Network reset completed. Restart for it to take effect.'
+    'w.diskScan' = 'Reading drive health...'
     'w.killed' = '  Closed: {0}'; 'w.notRunning' = '  Not running: {0}'
     'w.noWinOld' = '  There is no Windows.old folder.'
     'w.svcStop' = '  Stopping services wuauserv, bits'; 'w.svcStart' = '  Services restarted'
@@ -467,6 +545,7 @@ function Get-TaskPaths([string]$id) {
         }
         'oldstudio'     { Get-OldAndroidStudio }
         'dart'          { "$L\.dartServer" }
+        'hiberoff'      { "$env:SystemDrive\hiberfil.sys" }   # μόνο για το μέγεθος: τη διαγραφή την κάνει το powercfg
         'arduino'       { "$L\Arduino15\staging" }
         'androidmodels' { "$U\.android\models" }
         'gradle'        {
@@ -548,6 +627,155 @@ function Invoke-Dism {
     if ($code -ne 0) { Write-Log (L 'w.dismCode' $code) }
 }
 
+# --- Εργαλεία επισκευής & συντήρησης (DISM RestoreHealth, sfc, chkdsk, defrag) ---
+# Η έξοδος γράφεται σε προσωρινό αρχείο, ώστε να μην εξαρτάται από την κονσόλα του host.
+# Το sfc γράφει UTF-16 και τα υπόλοιπα στην κωδικοσελίδα OEM του συστήματος: η κωδικοποίηση
+# ανιχνεύεται από τα bytes. Οι γραμμές προόδου (με %) φιλτράρονται και κρατιούνται οι τελευταίες $tail.
+# Τα εργαλεία αυτά δεν διακόπτονται στη μέση (ένα μισοτελειωμένο DISM ή sfc δεν είναι ασφαλές):
+# η «Διακοπή» ισχύει από την επόμενη εργασία. Κάθε 2 λεπτά γράφεται ένδειξη ότι η εργασία τρέχει.
+function Get-OemEncoding {
+    try {
+        $cp = [int](Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage' -Name OEMCP).OEMCP
+        return [Text.Encoding]::GetEncoding($cp)
+    } catch { return [Text.Encoding]::Default }
+}
+
+function Invoke-SysTool([string]$exe, [string]$argLine, [int]$tail) {
+    $out = Join-Path $env:TEMP ('sysopt_{0}.out' -f [guid]::NewGuid().ToString('N'))
+    $err = "$out.err"
+    Write-Log "  $exe $argLine"
+    try {
+        $p = Start-Process -FilePath $exe -ArgumentList $argLine -NoNewWindow -PassThru `
+                 -RedirectStandardOutput $out -RedirectStandardError $err
+        $null = $p.Handle   # χωρίς αυτό το ExitCode μένει κενό (γνωστό θέμα του Start-Process -PassThru)
+        $t0 = Get-Date; $next = 2
+        while (-not $p.WaitForExit(1000)) {
+            $min = [int][math]::Floor(((Get-Date) - $t0).TotalMinutes)
+            if ($min -ge $next) { Write-Log (L 'w.stillRunning' $min); $next += 2 }
+        }
+        $p.WaitForExit()
+        $code = [int]$p.ExitCode
+
+        $bytes = if (Test-Path -LiteralPath $out) { [IO.File]::ReadAllBytes($out) } else { [byte[]]@() }
+        if ($tail -gt 0 -and $bytes.Length -gt 0) {
+            $probe = [math]::Min($bytes.Length, 4096); $zeros = 0
+            for ($i = 0; $i -lt $probe; $i++) { if ($bytes[$i] -eq 0) { $zeros++ } }
+            $enc = if ($zeros -gt $probe / 4) { [Text.Encoding]::Unicode } else { Get-OemEncoding }
+            $enc.GetString($bytes) -split '[\r\n]+' | ForEach-Object { ($_ -replace "`0", '').Trim() } |
+                Where-Object { $_ -and $_ -notmatch '%' -and $_ -notmatch '^\[' } |
+                Select-Object -Last $tail | ForEach-Object { Write-Log "  $_" }
+        }
+        return $code
+    } finally {
+        Remove-Item -LiteralPath $out, $err -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Invoke-DismRestore {
+    Write-Log (L 'w.dismRestore')
+    $code = Invoke-SysTool 'dism.exe' '/Online /Cleanup-Image /RestoreHealth' 3
+    if ($code -ne 0) {
+        Write-Log (L 'w.toolCode' 'DISM' $code)
+        Write-Log (L 'w.dismRestoreFail' "$env:SystemRoot\Logs\DISM\dism.log")
+    }
+}
+
+function Invoke-Sfc {
+    Write-Log (L 'w.sfc')
+    $code = Invoke-SysTool "$env:SystemRoot\System32\sfc.exe" '/scannow' 3
+    if ($code -ne 0) { Write-Log (L 'w.toolCode' 'sfc' $code) }
+    Write-Log (L 'w.details' "$env:SystemRoot\Logs\CBS\CBS.log")
+}
+
+function Invoke-Chkdsk {
+    $drv = $env:SystemDrive
+    Write-Log (L 'w.chkdsk' $drv)
+    $code = Invoke-SysTool 'chkdsk.exe' "$drv /scan" 0
+    # 0: κανένα σφάλμα, 1: σφάλματα διορθώθηκαν, 2: έγινε εκκαθάριση, 3: σφάλματα που θέλουν offline επισκευή
+    switch ($code) {
+        0       { Write-Log (L 'w.chkdsk0') }
+        1       { Write-Log (L 'w.chkdsk1') }
+        2       { Write-Log (L 'w.chkdsk0') }
+        3       { Write-Log (L 'w.chkdsk3' $drv) }
+        default { Write-Log (L 'w.toolCode' 'chkdsk' $code) }
+    }
+}
+
+function Invoke-Defrag {
+    $drv = $env:SystemDrive
+    try {
+        $disk = Get-Partition -DriveLetter $drv.TrimEnd(':') -ErrorAction Stop | Get-Disk -ErrorAction Stop
+        $media = (Get-PhysicalDisk -ErrorAction Stop | Where-Object { $_.DeviceId -eq [string]$disk.Number }).MediaType
+        if ($media) { Write-Log (L 'w.defragMedia' $drv $media) }
+    } catch { }
+    Write-Log (L 'w.defrag' $drv)
+    $code = Invoke-SysTool 'defrag.exe' "$drv /O" 0
+    if ($code -eq 0) { Write-Log (L 'w.defragOk') } else { Write-Log (L 'w.toolCode' 'defrag' $code) }
+}
+
+# --- Αδρανοποίηση: το powercfg διαγράφει το hiberfil.sys και απενεργοποιεί τη γρήγορη εκκίνηση ---
+function Invoke-HiberOff {
+    $code = Invoke-SysTool "$env:SystemRoot\System32\powercfg.exe" '/hibernate off' 2
+    if ($code -eq 0) { Write-Log (L 'w.hiberOff') } else { Write-Log (L 'w.toolCode' 'powercfg' $code) }
+}
+
+# --- Επαναφορά δικτύου: Winsock και TCP/IP (v4, v6). Οι αλλαγές ισχύουν μετά την επανεκκίνηση. ---
+# Το "int ip reset" συχνά επιστρέφει κωδικό 1 επειδή δεν μπορεί να γράψει ένα κλειδί μητρώου
+# που προστατεύεται. Αυτό είναι γνωστό και αβλαβές, γι' αυτό δεν γράφεται ως προειδοποίηση.
+function Invoke-NetReset {
+    $netsh = "$env:SystemRoot\System32\netsh.exe"
+    $code = Invoke-SysTool $netsh 'winsock reset' 1
+    if ($code -ne 0) { Write-Log (L 'w.toolCode' 'netsh winsock' $code) }
+    [void](Invoke-SysTool $netsh 'int ip reset' 0)
+    [void](Invoke-SysTool $netsh 'int ipv6 reset' 0)
+    $sync.NeedRestart = $true
+    Write-Log (L 'w.netRestart')
+}
+
+# --- Ανάλυση του component store για τη Σάρωση μεγέθους ---
+# Το DISM δεν δίνει τα bytes που θα ελευθερώσει το StartComponentCleanup, μόνο πόσα πακέτα
+# μπορούν να αφαιρεθούν και αν συνιστά καθαρισμό. Η έξοδος είναι στη γλώσσα των Windows,
+# γι' αυτό διαβάζονται οι τιμές με βάση τη μορφή τους και όχι τις ετικέτες:
+# η μοναδική ακέραια τιμή είναι τα πακέτα και η τελευταία τιμή η σύσταση (Yes/No, Ναι/Όχι κ.λπ.).
+function Get-ComponentStoreNote {
+    $out = & dism.exe /Online /Cleanup-Image /AnalyzeComponentStore 2>&1
+    if ($LASTEXITCODE -ne 0) { return $null }
+    $vals = @($out | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '%' } |
+        ForEach-Object { if ($_ -match '^\s*[^:\[]+?\s:\s*(.+?)\s*$') { $Matches[1] } })
+    if ($vals.Count -eq 0) { return $null }
+    $pkgs = @($vals | Where-Object { $_ -match '^\d+$' }) | Select-Object -Last 1
+    if ($null -eq $pkgs) { return $null }
+    return (L 'note.dism' $pkgs $vals[-1])
+}
+
+# --- Υγεία φυσικών δίσκων (S.M.A.R.T. μέσω Storage module) ---
+# Πεδία που ο δίσκος ή ο driver δεν αναφέρουν μένουν $null και εμφανίζονται ως «-».
+function Get-DiskHealth {
+    Send-Msg 'progress' @{ V = 0; Max = 0; Text = (L 'w.diskScan') }
+    $list =New-Object 'System.Collections.Generic.List[object]'
+    foreach ($d in @(Get-PhysicalDisk -ErrorAction SilentlyContinue | Sort-Object { [int]$_.DeviceId })) {
+        $rc = $null
+        try { $rc = $d | Get-StorageReliabilityCounter -ErrorAction Stop } catch { }
+        $err = $null
+        if ($rc -and ($null -ne $rc.ReadErrorsUncorrected -or $null -ne $rc.WriteErrorsUncorrected)) {
+            $err = [int64]$rc.ReadErrorsUncorrected + [int64]$rc.WriteErrorsUncorrected
+        }
+        $list.Add([pscustomobject]@{
+            Name    = [string]$d.FriendlyName
+            Media   = [string]$d.MediaType
+            Bus     = [string]$d.BusType
+            Bytes   = [int64]$d.Size
+            Health  = [string]$d.HealthStatus
+            Wear    = $(if ($rc -and $null -ne $rc.Wear) { [int]$rc.Wear } else { $null })
+            Temp    = $(if ($rc -and $rc.Temperature) { [int]$rc.Temperature } else { $null })
+            TempMax = $(if ($rc -and $rc.TemperatureMax) { [int]$rc.TemperatureMax } else { $null })
+            Hours   = $(if ($rc -and $null -ne $rc.PowerOnHours) { [int64]$rc.PowerOnHours } else { $null })
+            Errors  = $err
+        })
+    }
+    Send-Msg 'disks' $list.ToArray()
+}
+
 function Invoke-WslCompact {
     $files = @(Get-WslVhdx)
     if ($files.Count -eq 0) { Write-Log (L 'w.noWsl'); return }
@@ -619,6 +847,12 @@ function Invoke-Task([string]$id) {
         'recycle'    { Clear-RecycleBin -Force -ErrorAction SilentlyContinue; break }
         'dns'        { & ipconfig.exe /flushdns 2>&1 | Out-Null; break }
         'dism'       { Invoke-Dism; break }
+        'dismrestore' { Invoke-DismRestore; break }
+        'sfc'        { Invoke-Sfc; break }
+        'chkdsk'     { Invoke-Chkdsk; break }
+        'defrag'     { Invoke-Defrag; break }
+        'hiberoff'   { Invoke-HiberOff; break }
+        'netreset'   { Invoke-NetReset; break }
         'wsl'        { Invoke-WslCompact; break }
         'eventlogs'  {
             foreach ($l in 'System', 'Application') { & wevtutil.exe cl $l 2>&1 | Out-Null; Write-Log "  Event log: $l" }
@@ -744,6 +978,7 @@ function Start-Main {
         switch ($sync.Mode) {
             'bigfiles' { Find-LargeFiles; Send-Msg 'done' @{ Mode = 'bigfiles' }; return }
             'devdirs'  { Find-DevDirs; Send-Msg 'done' @{ Mode = 'devdirs' }; return }
+            'disks'    { Get-DiskHealth; Send-Msg 'done' @{ Mode = 'disks' }; return }
             'delete'   {
                 $f0 = Get-FreeBytes
                 Remove-SelectedItems
@@ -761,14 +996,21 @@ function Start-Main {
                 $bytes = [int64]-1
                 if ($paths.Count -gt 0) { $bytes = [int64]0; foreach ($p in $paths) { $bytes += Get-DirSize $p } }
                 Send-Msg 'size' @{ Id = $id; Bytes = $bytes }
+                if ($id -eq 'dism') {
+                    $note = Get-ComponentStoreNote
+                    if ($note) { Send-Msg 'note' @{ Id = $id; Text = $note } }
+                }
             }
             Send-Msg 'progress' @{ V = $n; Max = $n; Text = (L 'w.scanDone') }
             Send-Msg 'done' @{ Mode = 'scan' }
             return
         }
 
-        # Σειρά: πρώτα τερματισμός εφαρμογών (ξεκλειδώνει αρχεία), αργές εργασίες στο τέλος
-        $slow = 'wsl', 'dism'
+        # Σειρά: πρώτα τερματισμός εφαρμογών (ξεκλειδώνει αρχεία), αργές εργασίες στο τέλος.
+        # Το DISM RestoreHealth πριν από το sfc (σύσταση Microsoft: το sfc επισκευάζει από την εικόνα
+        # που διορθώνει το DISM) και το defrag τελευταίο, ώστε το TRIM να καλύψει τον χώρο που ελευθερώθηκε.
+        # Η επαναφορά δικτύου στο τέλος, ώστε να μην επηρεάσει το DISM RestoreHealth που θέλει Internet.
+        $slow = 'dismrestore', 'sfc', 'wsl', 'dism', 'chkdsk', 'defrag', 'netreset'
         $ids = @($ids | Where-Object { $_ -eq 'killapps' }) +
                @($ids | Where-Object { $_ -ne 'killapps' -and $slow -notcontains $_ }) +
                @($slow | Where-Object { $ids -contains $_ })
@@ -807,7 +1049,7 @@ function Start-Main {
 #  ΟΡΙΣΜΟΣ ΕΡΓΑΣΙΩΝ (ό,τι εμφανίζεται ως κουτάκι)
 #  Id, ομάδα, προεπιλογή, όνομα/περιγραφή σε el και en
 # ============================================================
-$GroupKeys = 'win', 'ide', 'dev', 'web', 'app', 'custom'
+$GroupKeys = 'win', 'repair', 'ide', 'dev', 'web', 'app', 'custom'
 
 function T($id, $group, $default, $nameEl, $descEl, $nameEn, $descEn) {
     [pscustomobject]@{ Id = $id; Group = $group; Default = $default
@@ -848,6 +1090,25 @@ $TaskMeta = @(
     T 'eventlogs' 'win' $false `
         'Αρχεία καταγραφής συμβάντων (System, Application)' 'Διαγράφει τα logs System και Application του Event Viewer. Χάνεται το ιστορικό σφαλμάτων.' `
         'Event logs (System, Application)' 'Clears the System and Application logs in Event Viewer. The error history is lost.'
+    T 'hiberoff' 'win' $false `
+        'Απενεργοποίηση αδρανοποίησης (hiberfil.sys)' 'powercfg /hibernate off: διαγράφει το C:\hiberfil.sys, που πιάνει συνήθως 40-75% της RAM (σε 32 GB RAM, 12-24 GB). Μαζί απενεργοποιούνται η αδρανοποίηση και η γρήγορη εκκίνηση (Fast Startup), οπότε η εκκίνηση από πλήρη τερματισμό μπορεί να αργεί λίγα δευτερόλεπτα. Η αναστολή λειτουργίας (sleep) ΔΕΝ επηρεάζεται. Επαναφορά: powercfg /hibernate on από γραμμή εντολών Διαχειριστή.' `
+        'Turn off hibernation (hiberfil.sys)' 'powercfg /hibernate off: deletes C:\hiberfil.sys, which usually takes 40-75% of RAM (12-24 GB with 32 GB of RAM). Hibernation and Fast Startup are turned off with it, so booting from a full shutdown may take a few seconds longer. Sleep is NOT affected. To undo: powercfg /hibernate on from an Administrator command prompt.'
+
+    T 'dismrestore' 'repair' $false `
+        'Επισκευή εικόνας Windows (DISM RestoreHealth)' 'DISM /Online /Cleanup-Image /RestoreHealth: ελέγχει την εικόνα του συστήματος (component store) και αντικαθιστά τα κατεστραμμένα στοιχεία με υγιή από το Windows Update. Χρειάζεται σύνδεση στο Internet. Διαρκεί 10-30 λεπτά και εκτελείται πριν από το SFC, όπως συνιστά η Microsoft. Δεν ελευθερώνει χώρο.' `
+        'Repair Windows image (DISM RestoreHealth)' 'DISM /Online /Cleanup-Image /RestoreHealth: checks the system image (component store) and replaces corrupted components with healthy ones from Windows Update. Needs an Internet connection. Takes 10-30 minutes and runs before SFC, as Microsoft recommends. Does not free space.'
+    T 'sfc' 'repair' $false `
+        'Έλεγχος αρχείων συστήματος (sfc /scannow)' 'Ελέγχει όλα τα προστατευμένα αρχεία των Windows και επαναφέρει όσα είναι κατεστραμμένα ή τροποποιημένα. Διαρκεί 10-20 λεπτά. Αναλυτικά αποτελέσματα στο %windir%\Logs\CBS\CBS.log. Αν αναφέρει αρχεία που δεν μπόρεσε να επιδιορθώσει, τικάρετε και το DISM RestoreHealth: η σειρά ρυθμίζεται αυτόματα.' `
+        'System file check (sfc /scannow)' 'Checks all protected Windows files and restores those that are corrupted or modified. Takes 10-20 minutes. Full results in %windir%\Logs\CBS\CBS.log. If it reports files it could not repair, also tick DISM RestoreHealth: the order is set automatically.'
+    T 'chkdsk' 'repair' $false `
+        'Έλεγχος δίσκου για σφάλματα (chkdsk /scan)' 'chkdsk C: /scan: ελέγχει το σύστημα αρχείων NTFS του δίσκου των Windows ενώ αυτός χρησιμοποιείται, χωρίς επανεκκίνηση, και διορθώνει εν κινήσει όσα μπορεί. Αν βρει σφάλματα που θέλουν επανεκκίνηση, το αρχείο καταγραφής λέει τι να κάνετε. Διαρκεί λίγα λεπτά.' `
+        'Check disk for errors (chkdsk /scan)' 'chkdsk C: /scan: checks the NTFS file system of the Windows drive while it is in use, without a restart, and fixes on the fly what it can. If it finds errors that need a restart, the log tells you what to do. Takes a few minutes.'
+    T 'defrag' 'repair' $false `
+        'Βελτιστοποίηση δίσκου για SSD ή HDD (defrag /O)' 'defrag C: /O: εφαρμόζει τη σωστή βελτιστοποίηση για τον τύπο του δίσκου, TRIM σε SSD και ανασυγκρότηση σε HDD. Εκτελείται τελευταίο, ώστε να καλύψει τον χώρο που ελευθερώθηκε από τον καθαρισμό. Σε SSD διαρκεί δευτερόλεπτα, σε HDD μπορεί και πάνω από ώρα.' `
+        'Optimize drive for SSD or HDD (defrag /O)' 'defrag C: /O: applies the right optimization for the drive type, TRIM on SSDs and defragmentation on HDDs. Runs last, so it covers the space freed by the clean-up. Takes seconds on an SSD and can take over an hour on an HDD.'
+    T 'netreset' 'repair' $false `
+        'Επαναφορά δικτύου (Winsock & TCP/IP)' 'netsh winsock reset και netsh int ip reset (IPv4 και IPv6): επαναφέρει τις ρυθμίσεις δικτύου των Windows στις προεπιλογές. Βοηθά όταν το Internet δεν δουλεύει ενώ το Wi-Fi ή το καλώδιο φαίνεται συνδεδεμένο, ή μετά από VPN και προγράμματα που αλλάζουν το δίκτυο. Χάνονται τυχόν στατικές IP και ρυθμίσεις DNS που ορίσατε χειροκίνητα. Θέλει επανεκκίνηση και εκτελείται τελευταίο.' `
+        'Network reset (Winsock & TCP/IP)' 'netsh winsock reset and netsh int ip reset (IPv4 and IPv6): resets the Windows network settings to their defaults. Helps when the Internet does not work although Wi-Fi or the cable shows as connected, or after VPNs and programs that change networking. Any static IPs and DNS servers you set by hand are lost. Needs a restart and runs last.'
 
     T 'cursor' 'ide' $true `
         'Cursor - caches' 'Cache, GPUCache, CachedData, Code Cache, WebStorage, Crashpad, CachedExtensionVSIXs του Cursor. Κλείστε το Cursor πριν τον καθαρισμό.' `
@@ -941,7 +1202,8 @@ function Get-TaskDesc([string]$id) {
 }
 
 $SizeById = @{}
-$DoneIds  = New-Object 'System.Collections.Generic.HashSet[string]'
+$NoteById = @{}   # σημείωση αντί για μέγεθος (π.χ. η ανάλυση του DISM)
+$DoneIds  =New-Object 'System.Collections.Generic.HashSet[string]'
 
 $History = New-Object 'System.Collections.Generic.List[object]'
 $h = Read-JsonFile $HistoryPath
@@ -1084,7 +1346,8 @@ $navFlow.Dock = 'Fill'; $navFlow.WrapContents = $false
 $btnNavClean = New-Btn 170 'nav'
 $btnNavBig   = New-Btn 240 'nav'
 $btnNavHist  = New-Btn 140 'nav'
-$navFlow.Controls.AddRange(@($btnNavClean, $btnNavBig, $btnNavHist))
+$btnNavDiag  = New-Btn 140 'nav'
+$navFlow.Controls.AddRange(@($btnNavClean, $btnNavBig, $btnNavHist, $btnNavDiag))
 $navBar.Controls.Add($navFlow)
 
 # --- Κάτω μπάρα (κοινή): πρόοδος, κατάσταση, διακοπή ---
@@ -1238,7 +1501,37 @@ $histBottom.Controls.Add($btnHistClear)
 $pageHist.Controls.Add($lvHist); $pageHist.Controls.Add($histBottom); $pageHist.Controls.Add($histGap)
 $pageHist.Controls.Add($chart); $pageHist.Controls.Add($lblHistSum)
 
-$content.Controls.AddRange(@($pageClean, $pageBig, $pageHist))
+# ------------------------------------------------------------
+#  ΣΕΛΙΔΑ 4: Διαγνωστικά (υγεία δίσκων, αναφορά μπαταρίας, έλεγχος RAM)
+#  Πάνω η λίστα των δίσκων, κάτω τα εργαλεία που ανοίγουν δικά τους παράθυρα/αναφορές.
+# ------------------------------------------------------------
+$pageDiag = New-Object Windows.Forms.Panel
+$pageDiag.Dock = 'Fill'; $pageDiag.Padding = New-Object Windows.Forms.Padding((P 8))
+
+$lblDiskTitle = New-Object Windows.Forms.Label
+$lblDiskTitle.Dock = 'Top'; $lblDiskTitle.Height = P 30; $lblDiskTitle.TextAlign = 'MiddleLeft'; $lblDiskTitle.Font = $BoldFont
+$lblDiskHint = New-Object Windows.Forms.Label
+$lblDiskHint.Dock = 'Top'; $lblDiskHint.Height = P 40; $lblDiskHint.TextAlign = 'TopLeft'
+$diskBar = New-Flow 'Top' ''
+$btnDiskRefresh = New-Btn 0 'accent'
+$diskBar.Controls.Add($btnDiskRefresh)
+
+$lvDisk = New-ListView @(250, 110, 90, 110, 70, 150, 130, 150)
+
+$lblToolsTitle = New-Object Windows.Forms.Label
+$lblToolsTitle.Dock = 'Bottom'; $lblToolsTitle.Height = P 40; $lblToolsTitle.TextAlign = 'BottomLeft'; $lblToolsTitle.Font = $BoldFont
+$diagTools = New-Flow 'Bottom' ''
+$btnBattery = New-Btn 0 ''
+$btnMemTest = New-Btn 0 ''
+$lblToolsHint = New-Label
+$diagTools.Controls.AddRange(@($btnBattery, $btnMemTest, $lblToolsHint))
+
+# Σειρά προσθήκης: το τελευταίο control κάθε πλευράς δένεται πιο έξω
+$pageDiag.Controls.Add($lvDisk)
+$pageDiag.Controls.Add($lblToolsTitle); $pageDiag.Controls.Add($diagTools)
+$pageDiag.Controls.Add($diskBar); $pageDiag.Controls.Add($lblDiskHint); $pageDiag.Controls.Add($lblDiskTitle)
+
+$content.Controls.AddRange(@($pageClean, $pageBig, $pageHist, $pageDiag))
 $form.Controls.Add($content); $form.Controls.Add($navBar); $form.Controls.Add($bottom); $form.Controls.Add($header)
 
 $tip = New-Object Windows.Forms.ToolTip
@@ -1257,6 +1550,7 @@ $script:hoverIdx = -1
 $script:chartGeom = $null
 $script:bigSortCol = 1
 $script:bigSortDesc = $true
+$script:lastDisks = $null
 $GroupNodes = @{}
 $NodeById = @{}
 $BigItemByPath = @{}
@@ -1269,6 +1563,7 @@ function Update-NodeText($n) {
     $id = [string]$n.Tag
     $t = $TaskNames[$id]
     if ($SizeById.ContainsKey($id) -and $SizeById[$id] -ge 0) { $t += '   -  ' + (Format-Size $SizeById[$id]) }
+    if ($NoteById.ContainsKey($id)) { $t += '   -  ' + $NoteById[$id] }
     if ($DoneIds.Contains($id)) { $t = '✓ ' + $t; $n.ForeColor = $script:Theme.Done } else { $n.ForeColor = [Drawing.Color]::Empty }
     $n.Text = $t
     $n.ToolTipText = Get-TaskDesc $id
@@ -1295,6 +1590,42 @@ function Update-SelectedTotal {
     else { $lblTotal.Text = L 'total.unknown' $count }
 }
 
+# --- Διαγνωστικά: λίστα δίσκων ---
+# Κατάσταση και φθορά χρωματίζονται: πράσινο υγιής, πορτοκαλί προειδοποίηση (ή φθορά >= 70%),
+# κόκκινο μη υγιής, φθορά >= 90% ή μη διορθωμένα σφάλματα.
+$WarnColor = C 202 120 0
+function Show-DiskHealth($disks) {
+    $script:lastDisks = @($disks)
+    $T = $script:Theme
+    $lvDisk.BeginUpdate()
+    $lvDisk.Items.Clear()
+    foreach ($d in $script:lastDisks) {
+        $li = New-Object Windows.Forms.ListViewItem([string]$d.Name)
+        $li.UseItemStyleForSubItems = $false
+        $type = @(@($d.Media, $d.Bus) | Where-Object { $_ -and $_ -ne 'Unspecified' -and $_ -ne 'Unknown' }) -join ' / '
+        [void]$li.SubItems.Add($(if ($type) { $type } else { '-' }))
+        [void]$li.SubItems.Add((Format-Size $d.Bytes))
+
+        $hk = switch ([string]$d.Health) { 'Healthy' { 'health.ok' } 'Warning' { 'health.warn' } 'Unhealthy' { 'health.bad' } default { $null } }
+        $sh = $li.SubItems.Add($(if ($hk) { L $hk } else { '-' }))
+        $sh.ForeColor = switch ($hk) { 'health.ok' { $T.Done } 'health.warn' { $WarnColor } 'health.bad' { $Danger } default { $T.Text } }
+
+        $sw = $li.SubItems.Add($(if ($null -ne $d.Wear) { '{0} %' -f $d.Wear } else { '-' }))
+        $sw.ForeColor = if ($null -eq $d.Wear) { $T.Text } elseif ($d.Wear -ge 90) { $Danger } elseif ($d.Wear -ge 70) { $WarnColor } else { $T.Text }
+
+        $temp = if ($null -eq $d.Temp) { '-' } elseif ($d.TempMax) { L 'temp.fmt' $d.Temp $d.TempMax } else { '{0} °C' -f $d.Temp }
+        [void]$li.SubItems.Add($temp)
+        [void]$li.SubItems.Add($(if ($null -ne $d.Hours) { '{0:N0}' -f $d.Hours } else { '-' }))
+
+        $se = $li.SubItems.Add($(if ($null -ne $d.Errors) { '{0:N0}' -f $d.Errors } else { '-' }))
+        $se.ForeColor = if ($d.Errors -gt 0) { $Danger } else { $T.Text }
+        foreach ($s in $li.SubItems) { $s.BackColor = $T.Surface }
+        foreach ($s in @($li.SubItems[0], $li.SubItems[1], $li.SubItems[2], $li.SubItems[5], $li.SubItems[6])) { $s.ForeColor = $T.Text }
+        [void]$lvDisk.Items.Add($li)
+    }
+    $lvDisk.EndUpdate()
+}
+
 function Update-Free { $lblFree.Text = L 'free.header' $env:SystemDrive (Format-Size (Get-FreeBytes)) $LogPath }
 
 function Add-TaskNode([string]$id, [string]$groupKey, [bool]$checked) {
@@ -1309,7 +1640,7 @@ function Add-TaskNode([string]$id, [string]$groupKey, [bool]$checked) {
 
 function Set-Busy([bool]$b) {
     $script:busy = $b
-    foreach ($c in @($btnClean, $btnScan, $btnFindBig, $btnFindDev, $btnDelSel, $btnHistClear, $flowLeft, $grpOpt, $tbRoot, $btnRoot, $numMin, $btnLang)) {
+    foreach ($c in @($btnClean, $btnScan, $btnFindBig, $btnFindDev, $btnDelSel, $btnHistClear, $flowLeft, $grpOpt, $tbRoot, $btnRoot, $numMin, $btnLang, $btnDiskRefresh)) {
         $c.Enabled = -not $b
     }
     $btnStop.Enabled = $b
@@ -1369,8 +1700,9 @@ function Start-Worker([string]$mode, [string[]]$ids) {
     $sync.MinBytes = [int64]$numMin.Value * 1MB
     $sync.UseRecycle = $chkRecycle.Checked
     $sync.Names = $TaskNames.Clone()
+    $sync.NeedRestart = $false
     $script:lastDone = $null
-    if (@('bigfiles', 'devdirs', 'delete') -contains $mode) { $pb.Style = 'Marquee' } else { $pb.Style = 'Continuous'; $pb.Value = 0 }
+    if (@('bigfiles', 'devdirs', 'delete', 'disks') -contains $mode) { $pb.Style = 'Marquee' } else { $pb.Style = 'Continuous'; $pb.Value = 0 }
 
     $rs = [runspacefactory]::CreateRunspace()
     $rs.ApartmentState = 'STA'
@@ -1400,6 +1732,7 @@ function Complete-Worker {
             Add-HistoryEntry $d
             Invoke-DoneSound
             $msg = L 'done.summary' (Format-Size $d.Freed) (Format-Size $d.Free) ('{0:hh\:mm\:ss}' -f $d.Elapsed)
+            if ($sync.NeedRestart) { $msg += "`n`n" + (L 'done.restart') }
             $head = if ($d.Cancelled) { L 'done.cleanCancel' } else { L 'done.cleanOk' }
             [void][Windows.Forms.MessageBox]::Show($form, "$head`n`n$msg", 'System Optimizer', 'OK', 'Information')
         }
@@ -1409,6 +1742,9 @@ function Complete-Worker {
         }
         { $_ -eq 'bigfiles' -or $_ -eq 'devdirs' } {
             $lblStatus.Text = L 'done.found' $lvBig.Items.Count
+        }
+        'disks' {
+            $lblStatus.Text = L 'done.disks' $lvDisk.Items.Count
         }
     }
 }
@@ -1547,8 +1883,8 @@ function Apply-ThemeTo($parent) {
 
 function Update-Nav {
     $T = $script:Theme
-    $navs = @($btnNavClean, $btnNavBig, $btnNavHist)
-    for ($i = 0; $i -lt 3; $i++) {
+    $navs = @($btnNavClean, $btnNavBig, $btnNavHist, $btnNavDiag)
+    for ($i = 0; $i -lt $navs.Count; $i++) {
         $b = $navs[$i]
         if ($i -eq $script:page) {
             $b.BackColor = $Accent; $b.ForeColor = [Drawing.Color]::White; $b.FlatAppearance.BorderColor = $Accent; $b.Font = $BoldFont
@@ -1569,6 +1905,7 @@ function Set-Theme($theme) {
     Update-Nav
     foreach ($n in (Get-LeafNodes)) { Update-NodeText $n }
     $lvBig.Invalidate(); $lvHist.Invalidate(); $chart.Invalidate()
+    if ($null -ne $script:lastDisks) { Show-DiskHealth $script:lastDisks }   # τα χρώματα των γραμμών ακολουθούν το θέμα
     if ($form.IsHandleCreated) {
         $v = [int]($T.Name -eq 'Dark')
         try { [void][SysOptNative]::DwmSetWindowAttribute($form.Handle, 20, [ref]$v, 4) } catch { }
@@ -1581,7 +1918,14 @@ function Set-Language([string]$lang) {
     Update-TaskNames
     $btnLang.Text = L 'lang.button'; $btnAbout.Text = L 'btn.about'
     $btnTheme.Text = if ($script:Theme.Name -eq 'Dark') { L 'theme.toLight' } else { L 'theme.toDark' }
-    $btnNavClean.Text = L 'nav.clean'; $btnNavBig.Text = L 'nav.big'; $btnNavHist.Text = L 'nav.hist'
+    $btnNavClean.Text = L 'nav.clean'; $btnNavBig.Text = L 'nav.big'; $btnNavHist.Text = L 'nav.hist'; $btnNavDiag.Text = L 'nav.diag'
+    $lblDiskTitle.Text = L 'diag.diskTitle'; $lblDiskHint.Text = L 'diag.diskHint'; $btnDiskRefresh.Text = L 'btn.diskRefresh'
+    $lblToolsTitle.Text = L 'diag.toolsTitle'; $lblToolsHint.Text = L 'diag.toolsHint'
+    $btnBattery.Text = L 'btn.battery'; $btnMemTest.Text = L 'btn.memtest'
+    $tip.SetToolTip($btnBattery, (L 'tip.battery')); $tip.SetToolTip($btnMemTest, (L 'tip.memtest'))
+    $cols = 'col.disk', 'col.dtype', 'col.size', 'col.health', 'col.wear', 'col.temp', 'col.hours', 'col.errors'
+    for ($i = 0; $i -lt $cols.Count; $i++) { $lvDisk.Columns[$i].Text = L $cols[$i] }
+    if ($null -ne $script:lastDisks) { Show-DiskHealth $script:lastDisks }
     $btnStop.Text = L 'btn.stop'; $btnLog.Text = L 'btn.log'
     $btnAll.Text = L 'btn.all'; $btnNone.Text = L 'btn.none'; $btnDefault.Text = L 'btn.defaults'
     $btnAddDir.Text = L 'btn.addDir'; $btnDelDir.Text = L 'btn.delDir'
@@ -1613,8 +1957,10 @@ function Set-Language([string]$lang) {
 
 function Show-Page([int]$i) {
     $script:page = $i
-    $pageClean.Visible = ($i -eq 0); $pageBig.Visible = ($i -eq 1); $pageHist.Visible = ($i -eq 2)
+    $pageClean.Visible = ($i -eq 0); $pageBig.Visible = ($i -eq 1); $pageHist.Visible = ($i -eq 2); $pageDiag.Visible = ($i -eq 3)
     Update-Nav
+    # Πρώτη επίσκεψη στα Διαγνωστικά: φόρτωση της υγείας των δίσκων
+    if ($i -eq 3 -and $null -eq $script:lastDisks -and -not $script:busy) { Start-Worker 'disks' @() }
 }
 
 # ============================================================
@@ -1856,8 +2202,13 @@ $timer.add_Tick({
                 if ($NodeById.ContainsKey($m.D.Id)) { Update-NodeText $NodeById[$m.D.Id] }
                 Update-SelectedTotal
             }
+            'note'     {
+                $NoteById[$m.D.Id] = [string]$m.D.Text
+                if ($NodeById.ContainsKey($m.D.Id)) { Update-NodeText $NodeById[$m.D.Id] }
+            }
+            'disks'    { Show-DiskHealth $m.D }
             'taskdone' {
-                [void]$DoneIds.Add($m.D); [void]$SizeById.Remove($m.D)
+                [void]$DoneIds.Add($m.D); [void]$SizeById.Remove($m.D); [void]$NoteById.Remove($m.D)
                 if ($NodeById.ContainsKey($m.D)) { Update-NodeText $NodeById[$m.D] }
             }
             'found'    { Add-BigResults $m.D }
@@ -1875,6 +2226,38 @@ $timer.add_Tick({
 $btnNavClean.add_Click({ Show-Page 0 })
 $btnNavBig.add_Click({ Show-Page 1 })
 $btnNavHist.add_Click({ Show-Page 2 })
+$btnNavDiag.add_Click({ Show-Page 3 })
+
+# --- Σελίδα Διαγνωστικά ---
+$btnDiskRefresh.add_Click({ Start-Worker 'disks' @() })
+
+# Η αναφορά ανοίγει μέσω explorer.exe: έτσι ο browser ξεκινά με τα δικαιώματα του χρήστη
+# και όχι ως Διαχειριστής (η εφαρμογή τρέχει elevated).
+$btnBattery.add_Click({
+    if (-not @(Get-CimInstance -ClassName Win32_Battery -ErrorAction SilentlyContinue).Count) {
+        [void][Windows.Forms.MessageBox]::Show($form, (L 'msg.noBattery'), 'System Optimizer', 'OK', 'Information')
+        return
+    }
+    $f = Join-Path $env:TEMP 'SystemOptimizer-battery-report.html'
+    $form.UseWaitCursor = $true
+    try {
+        Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue
+        $p = Start-Process -FilePath "$env:SystemRoot\System32\powercfg.exe" -ArgumentList "/batteryreport /output `"$f`"" `
+                 -WindowStyle Hidden -Wait -PassThru
+        if ($p.ExitCode -eq 0 -and (Test-Path -LiteralPath $f)) {
+            Start-Process -FilePath "$env:SystemRoot\explorer.exe" -ArgumentList "`"$f`""
+            Add-LogLine (L 'log.battery' $f)
+        } else {
+            [void][Windows.Forms.MessageBox]::Show($form, (L 'msg.batteryFail' $p.ExitCode), 'System Optimizer', 'OK', 'Warning')
+        }
+    } finally { $form.UseWaitCursor = $false }
+})
+
+$btnMemTest.add_Click({
+    $r = [Windows.Forms.MessageBox]::Show($form, (L 'msg.memtest'), (L 'btn.memtest'), 'OKCancel', 'Information')
+    if ($r -ne 'OK') { return }
+    Start-Process -FilePath "$env:SystemRoot\System32\MdSched.exe"
+})
 $btnTheme.add_Click({
     if ($script:Theme.Name -eq 'Dark') { Set-Theme $Themes.Light } else { Set-Theme $Themes.Dark }
     Save-Settings
@@ -1954,7 +2337,8 @@ $btnProj.add_Click({
 })
 
 $btnScan.add_Click({
-    $ids = @(Get-LeafNodes | ForEach-Object { [string]$_.Tag })
+    # Η ανάλυση του DISM διαρκεί 1-3 λεπτά: γίνεται μόνο όταν το DISM είναι τικαρισμένο
+    $ids = @(Get-LeafNodes | Where-Object { [string]$_.Tag -ne 'dism' -or $_.Checked } | ForEach-Object { [string]$_.Tag })
     Add-LogLine (L 'log.scanAll')
     Start-Worker 'scan' $ids
 })
@@ -1969,6 +2353,9 @@ $btnClean.add_Click({
     $warn = @()
     if ($ids -contains 'killapps') { $warn += L 'warn.kill' }
     if ($ids -contains 'dism') { $warn += L 'warn.dism' }
+    if (@($ids | Where-Object { 'dismrestore', 'sfc', 'chkdsk', 'defrag' -contains $_ }).Count) { $warn += L 'warn.repair' }
+    if ($ids -contains 'hiberoff') { $warn += L 'warn.hiber' }
+    if ($ids -contains 'netreset') { $warn += L 'warn.net' }
     if ($ids -contains 'wsl') { $warn += L 'warn.wsl' }
     if ($ids -contains 'windowsold') { $warn += L 'warn.winold' }
     if (@($ids | Where-Object { $_ -like 'custom:*' }).Count) { $warn += L 'warn.custom' }

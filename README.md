@@ -26,12 +26,15 @@
 
 ## Χαρακτηριστικά
 
-- **33 εργασίες καθαρισμού σε 5 ομάδες**, με αναλυτική περιγραφή για καθεμία.
+- **34 εργασίες καθαρισμού σε 5 ομάδες**, με αναλυτική περιγραφή για καθεμία.
+- **Επισκευή & Συντήρηση**: DISM RestoreHealth, `sfc /scannow`, `chkdsk /scan`, `defrag /O` (TRIM σε SSD, ανασυγκρότηση σε HDD) και επαναφορά δικτύου, με τα αποτελέσματα στο αρχείο καταγραφής.
+- **Διαγνωστικά**: υγεία των δίσκων από τα S.M.A.R.T. (φθορά SSD, θερμοκρασία, ώρες λειτουργίας, σφάλματα), αναφορά μπαταρίας και έλεγχος μνήμης RAM.
+- **Ανάλυση DISM στη σάρωση**: πόσα πακέτα μπορούν να αφαιρεθούν και αν τα Windows συνιστούν καθαρισμό.
 - **Σάρωση μεγέθους**: βλέπετε πόσο χώρο πιάνει κάθε επιλογή πριν διαγράψετε οτιδήποτε.
 - **Δικοί σας φάκελοι**: προσθέτετε όποιον φάκελο θέλετε να αδειάζει.
 - **Μεγάλα αρχεία & node_modules**: βρίσκει τα μεγαλύτερα αρχεία του δίσκου και ξεχασμένους φακέλους `node_modules`, `venv`, `__pycache__`, `.next` κ.ά. Τα αρχεία μπορούν να πάνε στον Κάδο.
 - **Ιστορικό**: γράφημα και λίστα με τον χώρο που ελευθερώθηκε σε κάθε καθαρισμό.
-- **Ασφαλής σειρά εκτέλεσης**: ο τερματισμός εφαρμογών τρέχει πρώτος και οι αργές εργασίες (DISM, WSL) τελευταίες. Ο καθαρισμός σταματά οποιαδήποτε στιγμή.
+- **Ασφαλής σειρά εκτέλεσης**: ο τερματισμός εφαρμογών τρέχει πρώτος και οι αργές εργασίες (DISM, SFC, WSL, defrag) τελευταίες. Το DISM RestoreHealth τρέχει πριν από το SFC και το defrag στο τέλος. Ο καθαρισμός σταματά οποιαδήποτε στιγμή.
 - **Προειδοποιήσεις** πριν από ενέργειες που δεν αναιρούνται (Windows.old, τερματισμός εφαρμογών, DISM, WSL, browsers).
 - **Δίγλωσσο περιβάλλον** (Ελληνικά / English) και **φωτεινό / σκοτεινό θέμα**.
 - **Αρχείο καταγραφής** με κάθε διαγραφή, για πλήρη διαφάνεια.
@@ -42,7 +45,7 @@
 Με ✅ σημειώνονται οι εργασίες που είναι τικαρισμένες από προεπιλογή.
 
 <details>
-<summary><b>Windows</b> (11 εργασίες)</summary>
+<summary><b>Windows</b> (12 εργασίες)</summary>
 
 | Εργασία | Προεπ. | Σημείωση |
 |---|:---:|---|
@@ -57,6 +60,22 @@
 | Prefetch | | |
 | DISM Component Cleanup | | Αργό (10-20 λεπτά) |
 | Event logs (System, Application) | | Χάνεται το ιστορικό σφαλμάτων |
+| Απενεργοποίηση αδρανοποίησης (`powercfg /hibernate off`) | | Διαγράφει το `hiberfil.sys` (40-75% της RAM). Χάνεται η γρήγορη εκκίνηση |
+
+</details>
+
+<details>
+<summary><b>Επισκευή & Συντήρηση</b> (5 εργασίες)</summary>
+
+| Εργασία | Προεπ. | Σημείωση |
+|---|:---:|---|
+| Επισκευή εικόνας Windows (`DISM /Online /Cleanup-Image /RestoreHealth`) | | 10-30 λεπτά, χρειάζεται Internet |
+| Έλεγχος αρχείων συστήματος (`sfc /scannow`) | | 10-20 λεπτά, τρέχει μετά το DISM |
+| Έλεγχος δίσκου (`chkdsk C: /scan`) | | Online, χωρίς επανεκκίνηση |
+| Βελτιστοποίηση δίσκου (`defrag C: /O`) | | TRIM σε SSD, ανασυγκρότηση σε HDD |
+| Επαναφορά δικτύου (`netsh winsock reset`, `netsh int ip reset`) | | Θέλει επανεκκίνηση. Τρέχει τελευταίο |
+
+Οι εργασίες αυτές δεν ελευθερώνουν χώρο και δεν διακόπτονται στη μέση.
 
 </details>
 
@@ -221,12 +240,15 @@ Development tools quietly fill your disk: Gradle caches, build folders in Flutte
 
 ### Features
 
-- **33 clean-up tasks in 5 groups** (Windows, IDEs, Development, Browsers, Apps), each with a detailed description.
+- **34 clean-up tasks in 5 groups** (Windows, IDEs, Development, Browsers, Apps), each with a detailed description.
+- **Repair & maintenance**: DISM RestoreHealth, `sfc /scannow`, `chkdsk /scan`, `defrag /O` (TRIM on SSDs, defragmentation on HDDs) and network reset, with the results in the log.
+- **Diagnostics**: drive health from S.M.A.R.T. (SSD wear, temperature, power-on hours, errors), battery report and RAM test.
+- **DISM analysis in the scan**: how many packages can be removed and whether Windows recommends a clean-up.
 - **Size scan**: see how much space each option takes before deleting anything.
 - **Custom folders**: add any folder you want emptied.
 - **Large files & node_modules**: finds the largest files on a drive and forgotten `node_modules`, `venv`, `__pycache__`, `.next` folders and more. Files can optionally go to the Recycle Bin.
 - **History**: chart and list of the space freed by each clean-up.
-- **Safe execution order**: closing apps runs first and slow tasks (DISM, WSL) run last. You can stop at any time.
+- **Safe execution order**: closing apps runs first and slow tasks (DISM, SFC, WSL, defrag) run last. DISM RestoreHealth runs before SFC and defrag runs at the very end. You can stop at any time.
 - **Warnings** before actions that cannot be undone (Windows.old, closing apps, DISM, WSL, browsers).
 - **Bilingual UI** (Ελληνικά / English) and **light / dark theme**.
 - **Detailed log** of every deletion, and your choices are remembered.
