@@ -6,7 +6,7 @@
 
 **Καθαρισμός Windows για developers, με γραφικό περιβάλλον: διαλέγετε με κουτάκια τι θα καθαριστεί.**
 
-![Version](https://img.shields.io/badge/version-8.0-2ea44f)
+![Version](https://img.shields.io/badge/version-8.1-2ea44f)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
 ![Languages](https://img.shields.io/badge/UI-Ελληνικά%20%7C%20English-555)
@@ -144,7 +144,7 @@
 ## Εγκατάσταση και εκκίνηση
 
 **Επιλογή Α: εγκατάσταση (προτείνεται)**
-1. Κατεβάστε το `SystemOptimizer-Setup-8.0.exe` από τα [Releases](https://github.com/kwstas147/SystemOptimizer/releases).
+1. Κατεβάστε το `SystemOptimizer-Setup-8.1.exe` από τα [Releases](https://github.com/kwstas147/SystemOptimizer/releases).
 2. Τρέξτε το και ακολουθήστε τον οδηγό (ελληνικά ή αγγλικά).
 
 Η εφαρμογή εγκαθίσταται στο `C:\Program Files\Ultimate System Optimizer`, με συντόμευση στο μενού Έναρξη (και προαιρετικά στην επιφάνεια εργασίας). Εμφανίζεται στις **Ρυθμίσεις → Εφαρμογές → Εγκατεστημένες εφαρμογές**, απ' όπου γίνεται και η απεγκατάσταση. Κατά την απεγκατάσταση σας ρωτά αν θέλετε να διαγραφούν και οι ρυθμίσεις και το ιστορικό σας.
@@ -269,7 +269,7 @@ Development tools quietly fill your disk: Gradle caches, build folders in Flutte
 
 ### Getting started
 
-**Option A: installer (recommended).** Download `SystemOptimizer-Setup-8.0.exe` from [Releases](https://github.com/kwstas147/SystemOptimizer/releases) and run it. The app is installed in `C:\Program Files\Ultimate System Optimizer` with a Start menu shortcut (and an optional desktop shortcut). It appears in **Settings → Apps → Installed apps**, where you can uninstall it. The uninstaller asks whether to delete your settings and history as well.
+**Option A: installer (recommended).** Download `SystemOptimizer-Setup-8.1.exe` from [Releases](https://github.com/kwstas147/SystemOptimizer/releases) and run it. The app is installed in `C:\Program Files\Ultimate System Optimizer` with a Start menu shortcut (and an optional desktop shortcut). It appears in **Settings → Apps → Installed apps**, where you can uninstall it. The uninstaller asks whether to delete your settings and history as well.
 
 **Option B: portable executable.** Download `SystemOptimizer.exe` to any folder, double-click it and accept the UAC prompt. The `.exe` contains the script and needs no other files or installation.
 

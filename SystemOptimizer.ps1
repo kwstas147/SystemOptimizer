@@ -138,7 +138,7 @@ $Str = @{
     'msg.noTasks' = 'Δεν έχετε επιλέξει καμία εργασία.'
     'msg.rootMissing' = 'Ο φάκελος αναζήτησης δεν υπάρχει.'
     'msg.checkFirst' = 'Τικάρετε πρώτα όσα θέλετε να διαγραφούν.'
-    'msg.busy' = 'Εκτελείται εργασία. Πατήστε «Διακοπή» και περιμένετε να ολοκληρωθεί το τρέχον βήμα.'
+    'msg.busy' = 'Εκτελείται εργασία. Για να μη μείνει κάτι μισό, η εφαρμογή κλείνει αφού ολοκληρωθεί το τρέχον βήμα. Το DISM και το SFC μπορεί να χρειαστούν αρκετά λεπτά.'
     'confirm.title' = 'Επιβεβαίωση'
     'warn.kill' = '⚠ Οι εφαρμογές της λίστας θα κλείσουν ΧΩΡΙΣ αποθήκευση.'
     'warn.dism' = '⚠ Το DISM διαρκεί 10-20 λεπτά.'
@@ -252,6 +252,8 @@ $Str = @{
     'tip.theme' = 'Φωτεινό / σκοτεινό θέμα'; 'tip.log' = 'Εμφάνιση ή απόκρυψη της καταγραφής (Ctrl+L)'
     'tip.stop' = 'Διακοπή μετά το τρέχον βήμα (Esc)'; 'tip.clean' = 'Εκτέλεση των επιλεγμένων εργασιών (Ctrl+Enter)'
     'dlg.ok' = 'OK'; 'dlg.cancel' = 'Άκυρο'; 'dlg.continue' = 'Συνέχεια'; 'dlg.delete' = 'Διαγραφή'
+    'busy.title' = 'Εργασία σε εξέλιξη'; 'busy.stopClose' = 'Διακοπή και κλείσιμο'; 'busy.keep' = 'Συνέχεια εργασίας'
+    'log.closeAfter' = 'Η εφαρμογή θα κλείσει μόλις σταματήσει η εργασία.'
     'lang.short' = 'English'
     'nav.bigShort' = 'Μεγάλα αρχεία'
     'confirm.intro' = 'Θα εκτελεστούν {0} εργασίες:'
@@ -306,7 +308,7 @@ $Str = @{
     'msg.noTasks' = 'No task is selected.'
     'msg.rootMissing' = 'The search folder does not exist.'
     'msg.checkFirst' = 'First tick the items you want to delete.'
-    'msg.busy' = 'A task is running. Press "Stop" and wait for the current step to finish.'
+    'msg.busy' = 'A task is running. So that nothing is left half-done, the app closes after the current step finishes. DISM and SFC can take several minutes.'
     'confirm.title' = 'Confirm'
     'warn.kill' = '⚠ The listed apps will be closed WITHOUT saving.'
     'warn.dism' = '⚠ DISM takes 10-20 minutes.'
@@ -420,6 +422,8 @@ $Str = @{
     'tip.theme' = 'Light / dark theme'; 'tip.log' = 'Show or hide the log (Ctrl+L)'
     'tip.stop' = 'Stop after the current step (Esc)'; 'tip.clean' = 'Run the selected tasks (Ctrl+Enter)'
     'dlg.ok' = 'OK'; 'dlg.cancel' = 'Cancel'; 'dlg.continue' = 'Continue'; 'dlg.delete' = 'Delete'
+    'busy.title' = 'Task in progress'; 'busy.stopClose' = 'Stop and close'; 'busy.keep' = 'Keep running'
+    'log.closeAfter' = 'The app will close as soon as the task stops.'
     'lang.short' = 'Ελληνικά'
     'nav.bigShort' = 'Large files'
     'confirm.intro' = '{0} tasks will run:'
@@ -2639,7 +2643,7 @@ function Add-CardTitle($card, [string]$key) {
 # ============================================================
 #  ΠΑΡΑΘΥΡΟ
 # ============================================================
-$AppVersion = '8.0'
+$AppVersion = '8.1'
 $form = New-Object Windows.Forms.Form
 $form.Text = 'Ultimate System Optimizer'
 $form.AutoScaleMode = 'None'
@@ -3479,9 +3483,10 @@ function Complete-Worker {
             Invoke-DoneSound
             $msg = L 'done.summary' (Format-Size $d.Freed) (Format-Size $d.Free) ('{0:hh\:mm\:ss}' -f $d.Elapsed)
             $head = if ($d.Cancelled) { L 'done.cleanCancel' } else { L 'done.cleanOk' }
-            Send-DoneNotice $head (L 'stat.lastFoot' (Format-Size $d.Freed))
+            if (-not $script:closeAfter) { Send-DoneNotice $head (L 'stat.lastFoot' (Format-Size $d.Freed)) }
             $warn = @(); if ($sync.NeedRestart) { $warn += L 'done.restart' }
-            [void](Show-SoDialog -Title $head -Message $msg -Warnings $warn)
+            # «Διακοπή και κλείσιμο»: χωρίς σύνοψη, εκτός αν χρειάζεται επανεκκίνηση (δεν πρέπει να χαθεί)
+            if (-not $script:closeAfter -or $warn.Count -gt 0) { [void](Show-SoDialog -Title $head -Message $msg -Warnings $warn) }
         }
         'delete' {
             $lblStatus.Text = L 'done.delete' (Format-Size $d.Freed)
@@ -3499,9 +3504,10 @@ function Complete-Worker {
             Invoke-DoneSound
             $msg = L 'done.repairSummary' ('{0:hh\:mm\:ss}' -f $d.Elapsed)
             $head = if ($d.Cancelled) { L 'done.repairCancel' } else { L 'done.repairOk' }
-            Send-DoneNotice $head ('{0:hh\:mm\:ss}' -f $d.Elapsed)
+            if (-not $script:closeAfter) { Send-DoneNotice $head ('{0:hh\:mm\:ss}' -f $d.Elapsed) }
             $warn = @(); if ($sync.NeedRestart) { $warn += L 'done.restart' }
-            [void](Show-SoDialog -Title $head -Message $msg -Warnings $warn)
+            # «Διακοπή και κλείσιμο»: χωρίς σύνοψη, εκτός αν χρειάζεται επανεκκίνηση (δεν πρέπει να χαθεί)
+            if (-not $script:closeAfter -or $warn.Count -gt 0) { [void](Show-SoDialog -Title $head -Message $msg -Warnings $warn) }
         }
     }
 }
@@ -4154,7 +4160,11 @@ $timer.add_Tick({
             'done'     { $script:lastDone = $m.D }
         }
     }
-    if ($script:handle -and $script:handle.IsCompleted -and $sync.Queue.IsEmpty) { Complete-Worker }
+    if ($script:handle -and $script:handle.IsCompleted -and $sync.Queue.IsEmpty) {
+        Complete-Worker
+        # Ο χρήστης ζήτησε «Διακοπή και κλείσιμο»: κλείσιμο τώρα που η εργασία σταμάτησε
+        if ($script:closeAfter -and -not $script:busy) { $form.Close() }
+    }
 })
 
 # --- Πλοήγηση, εμφάνιση, γλώσσα, καταγραφή ---
@@ -4504,8 +4514,21 @@ $form.add_Shown({
 $form.add_FormClosing({
     param($s, $e)
     if ($script:busy) {
-        Show-SoMessage (L 'msg.busy')
+        # Ποτέ κλείσιμο στη μέση βήματος (π.χ. DISM/SFC). Προσφέρεται διακοπή και αυτόματο κλείσιμο μετά.
         $e.Cancel = $true
+        if ($script:closeAfter) { return }
+        # Ανάγνωση χωρίς αλλαγές (δίσκοι, σάρωση, αναζήτηση): διακοπή και κλείσιμο χωρίς ερώτηση
+        if (@('disks', 'scan', 'bigfiles', 'devdirs') -contains $sync.Mode) {
+            $script:closeAfter = $true
+            $sync.Cancel = $true
+            return
+        }
+        $stop = Show-SoDialog -Title (L 'busy.title') -Message (L 'msg.busy') -OkText (L 'busy.stopClose') -CancelText (L 'busy.keep') -Kind 'danger'
+        if ($stop -and $script:busy) {
+            $script:closeAfter = $true
+            if (-not $sync.Cancel) { $btnStop.PerformClick() }
+            Add-LogLine (L 'log.closeAfter')
+        }
         return
     }
     Save-Settings
