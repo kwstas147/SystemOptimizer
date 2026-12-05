@@ -157,6 +157,13 @@ $Str = @{
     'done.restart' = '⚠ Κάντε επανεκκίνηση του υπολογιστή για να ισχύσει η επαναφορά δικτύου.'
     'done.disks' = 'Δίσκοι: {0}.'
     'nav.diag' = 'Διαγνωστικά'
+    'nav.repair' = 'Επισκευή'
+    'rep.intro' = 'Ελέγχουν και επισκευάζουν τα Windows. Δεν ελευθερώνουν χώρο. Τικάρετε όσα θέλετε: η σειρά εκτέλεσης ρυθμίζεται αυτόματα και τα αποτελέσματα γράφονται στο log δεξιά.'
+    'rep.descInitial' = 'Επιλέξτε μια εργασία για να δείτε τι κάνει.'
+    'btn.repair' = 'Εκτέλεση επισκευών'
+    'done.repairOk' = 'Οι εργασίες επισκευής ολοκληρώθηκαν.'
+    'done.repairCancel' = 'Οι εργασίες επισκευής διακόπηκαν.'
+    'done.repairSummary' = "Διάρκεια: {0}`nΤα αποτελέσματα είναι στο log της σελίδας και στο αρχείο καταγραφής."
     'diag.diskTitle' = 'Υγεία δίσκων'
     'diag.diskHint' = 'Οι τιμές έρχονται από τα S.M.A.R.T. των δίσκων. Φθορά: πόσο από τη ζωή του SSD έχει καταναλωθεί (0% = καινούργιος). «-»: ο δίσκος ή ο driver δεν αναφέρει την τιμή, κάτι συνηθισμένο σε USB δίσκους και RAID.'
     'btn.diskRefresh' = 'Ανανέωση'
@@ -302,6 +309,13 @@ $Str = @{
     'done.restart' = '⚠ Restart the computer for the network reset to take effect.'
     'done.disks' = 'Drives: {0}.'
     'nav.diag' = 'Diagnostics'
+    'nav.repair' = 'Repair'
+    'rep.intro' = 'They check and repair Windows. They do not free space. Tick what you want: the run order is set automatically and the results go to the log on the right.'
+    'rep.descInitial' = 'Select a task to see what it does.'
+    'btn.repair' = 'Run repairs'
+    'done.repairOk' = 'The repair tasks are finished.'
+    'done.repairCancel' = 'The repair tasks were stopped.'
+    'done.repairSummary' = "Duration: {0}`nThe results are in the page log and in the log file."
     'diag.diskTitle' = 'Drive health'
     'diag.diskHint' = 'Values come from the drives'' S.M.A.R.T. data. Wear: how much of the SSD''s life has been used (0% = new). "-": the drive or its driver does not report the value, which is common for USB drives and RAID.'
     'btn.diskRefresh' = 'Refresh'
@@ -1033,7 +1047,7 @@ function Start-Main {
         $freed = [math]::Max([int64]0, [int64]($free1 - $free0))
         Write-Log (L 'w.end' ('{0:hh\:mm\:ss}' -f $elapsed) (Format-Size $freed) (Format-Size $free1))
         Send-Msg 'progress' @{ V = $n; Max = $n; Text = (L 'w.cleanDone') }
-        Send-Msg 'done' @{ Mode = 'clean'; Freed = $freed; Free = $free1; Elapsed = $elapsed; Cancelled = $cancelled; Tasks = $n }
+        Send-Msg 'done' @{ Mode = $sync.Mode; Freed = $freed; Free = $free1; Elapsed = $elapsed; Cancelled = $cancelled; Tasks = $n }
     } catch {
         Write-Log (L 'w.fatal' $_.Exception.Message)
         Send-Msg 'done' @{ Mode = $sync.Mode; Error = $true }
@@ -1049,7 +1063,8 @@ function Start-Main {
 #  ΟΡΙΣΜΟΣ ΕΡΓΑΣΙΩΝ (ό,τι εμφανίζεται ως κουτάκι)
 #  Id, ομάδα, προεπιλογή, όνομα/περιγραφή σε el και en
 # ============================================================
-$GroupKeys = 'win', 'repair', 'ide', 'dev', 'web', 'app', 'custom'
+# Οι εργασίες της ομάδας 'repair' δεν μπαίνουν στο δέντρο του Καθαρισμού: έχουν δική τους σελίδα
+$GroupKeys = 'win', 'ide', 'dev', 'web', 'app', 'custom'
 
 function T($id, $group, $default, $nameEl, $descEl, $nameEn, $descEn) {
     [pscustomobject]@{ Id = $id; Group = $group; Default = $default
@@ -1261,6 +1276,7 @@ $SmallFont = New-Object Drawing.Font('Segoe UI', 8)
 function New-Btn([int]$w, [string]$tag) {
     $b = New-Object Windows.Forms.Button
     $b.Height = P 32; $b.Tag = $tag; $b.FlatStyle = 'Flat'
+    $b.UseMnemonic = $false   # αλλιώς το «&» (π.χ. «Μεγάλα αρχεία & node_modules») εξαφανίζεται
     if ($w -gt 0) { $b.Width = P $w } else { $b.AutoSize = $true }
     $b
 }
@@ -1346,8 +1362,10 @@ $navFlow.Dock = 'Fill'; $navFlow.WrapContents = $false
 $btnNavClean = New-Btn 170 'nav'
 $btnNavBig   = New-Btn 240 'nav'
 $btnNavHist  = New-Btn 140 'nav'
-$btnNavDiag  = New-Btn 140 'nav'
-$navFlow.Controls.AddRange(@($btnNavClean, $btnNavBig, $btnNavHist, $btnNavDiag))
+$btnNavDiag  = New-Btn 130 'nav'
+$btnNavRep   = New-Btn 130 'nav'
+# Οπτική σειρά: η Επισκευή αμέσως μετά τον Καθαρισμό. Ο αριθμός σελίδας της (4) ορίζεται στο Show-Page.
+$navFlow.Controls.AddRange(@($btnNavClean, $btnNavRep, $btnNavBig, $btnNavHist, $btnNavDiag))
 $navBar.Controls.Add($navFlow)
 
 # --- Κάτω μπάρα (κοινή): πρόοδος, κατάσταση, διακοπή ---
@@ -1502,6 +1520,55 @@ $pageHist.Controls.Add($lvHist); $pageHist.Controls.Add($histBottom); $pageHist.
 $pageHist.Controls.Add($chart); $pageHist.Controls.Add($lblHistSum)
 
 # ------------------------------------------------------------
+#  ΣΕΛΙΔΑ 5: Επισκευή & Συντήρηση (DISM, SFC, chkdsk, defrag, δίκτυο)
+#  Χωριστά από τον Καθαρισμό: δεν ελευθερώνουν χώρο και θέλουν άλλη προσοχή.
+#  Ίδια διάταξη με τον Καθαρισμό: λίστα αριστερά, περιγραφή και log δεξιά.
+# ------------------------------------------------------------
+$pageRep = New-Object Windows.Forms.Panel
+$pageRep.Dock = 'Fill'
+
+$splitRep = New-Object Windows.Forms.SplitContainer
+$splitRep.Dock = 'Fill'
+$splitRep.Panel1.Padding = New-Object Windows.Forms.Padding((P 8))
+$splitRep.Panel2.Padding = New-Object Windows.Forms.Padding((P 8))
+
+$lblRepTitle = New-Object Windows.Forms.Label
+$lblRepTitle.Dock = 'Top'; $lblRepTitle.Height = P 28; $lblRepTitle.TextAlign = 'MiddleLeft'; $lblRepTitle.Font = $BoldFont
+$lblRepTitle.UseMnemonic = $false
+$lblRepIntro = New-Object Windows.Forms.Label
+$lblRepIntro.Dock = 'Top'; $lblRepIntro.Height = P 58; $lblRepIntro.TextAlign = 'TopLeft'
+$treeRep = New-Object Windows.Forms.TreeView
+$treeRep.Dock = 'Fill'; $treeRep.CheckBoxes = $true; $treeRep.HideSelection = $false
+$treeRep.ItemHeight = P 28; $treeRep.ShowNodeToolTips = $true; $treeRep.BorderStyle = 'FixedSingle'
+$treeRep.ShowLines = $false; $treeRep.ShowRootLines = $false; $treeRep.ShowPlusMinus = $false
+$treeRep.Font = New-Object Drawing.Font('Segoe UI', 9.5)
+$splitRep.Panel1.Controls.Add($treeRep); $splitRep.Panel1.Controls.Add($lblRepIntro); $splitRep.Panel1.Controls.Add($lblRepTitle)
+
+$grpRepDesc = New-Object Windows.Forms.GroupBox
+$grpRepDesc.Dock = 'Top'; $grpRepDesc.Height = P 180
+$tbRepDesc = New-Object Windows.Forms.TextBox
+$tbRepDesc.Dock = 'Fill'; $tbRepDesc.Multiline = $true; $tbRepDesc.ReadOnly = $true; $tbRepDesc.ScrollBars = 'Vertical'
+$tbRepDesc.BorderStyle = 'None'
+$grpRepDesc.Controls.Add($tbRepDesc)
+
+# Δεύτερο log: το Add-LogLine γράφει και στα δύο, ώστε τα αποτελέσματα να φαίνονται σε όποια σελίδα κι αν είστε
+$grpRepLog = New-Object Windows.Forms.GroupBox
+$grpRepLog.Dock = 'Fill'
+$tbRepLog = New-Object Windows.Forms.TextBox
+$tbRepLog.Dock = 'Fill'; $tbRepLog.Multiline = $true; $tbRepLog.ReadOnly = $true; $tbRepLog.ScrollBars = 'Vertical'
+$tbRepLog.Font = New-Object Drawing.Font('Consolas', 9)
+$tbRepLog.BackColor = C 30 30 30; $tbRepLog.ForeColor = C 220 220 220
+$grpRepLog.Controls.Add($tbRepLog)
+$splitRep.Panel2.Controls.Add($grpRepLog); $splitRep.Panel2.Controls.Add($grpRepDesc)
+
+$repBar = New-Flow 'Bottom' 'RightToLeft'
+$repBar.Padding = New-Object Windows.Forms.Padding((P 6), 0, (P 6), 0)
+$btnRepair = New-Btn 200 'accent'
+$btnRepair.Font = $BoldFont
+$repBar.Controls.Add($btnRepair)
+$pageRep.Controls.Add($splitRep); $pageRep.Controls.Add($repBar)
+
+# ------------------------------------------------------------
 #  ΣΕΛΙΔΑ 4: Διαγνωστικά (υγεία δίσκων, αναφορά μπαταρίας, έλεγχος RAM)
 #  Πάνω η λίστα των δίσκων, κάτω τα εργαλεία που ανοίγουν δικά τους παράθυρα/αναφορές.
 # ------------------------------------------------------------
@@ -1516,10 +1583,11 @@ $diskBar = New-Flow 'Top' ''
 $btnDiskRefresh = New-Btn 0 'accent'
 $diskBar.Controls.Add($btnDiskRefresh)
 
-$lvDisk = New-ListView @(250, 110, 90, 110, 70, 150, 130, 150)
+$lvDisk = New-ListView @(240, 110, 90, 110, 70, 150, 140, 190)
 
 $lblToolsTitle = New-Object Windows.Forms.Label
 $lblToolsTitle.Dock = 'Bottom'; $lblToolsTitle.Height = P 40; $lblToolsTitle.TextAlign = 'BottomLeft'; $lblToolsTitle.Font = $BoldFont
+$lblToolsTitle.UseMnemonic = $false
 $diagTools = New-Flow 'Bottom' ''
 $btnBattery = New-Btn 0 ''
 $btnMemTest = New-Btn 0 ''
@@ -1531,7 +1599,7 @@ $pageDiag.Controls.Add($lvDisk)
 $pageDiag.Controls.Add($lblToolsTitle); $pageDiag.Controls.Add($diagTools)
 $pageDiag.Controls.Add($diskBar); $pageDiag.Controls.Add($lblDiskHint); $pageDiag.Controls.Add($lblDiskTitle)
 
-$content.Controls.AddRange(@($pageClean, $pageBig, $pageHist, $pageDiag))
+$content.Controls.AddRange(@($pageClean, $pageBig, $pageHist, $pageDiag, $pageRep))
 $form.Controls.Add($content); $form.Controls.Add($navBar); $form.Controls.Add($bottom); $form.Controls.Add($header)
 
 $tip = New-Object Windows.Forms.ToolTip
@@ -1555,9 +1623,14 @@ $GroupNodes = @{}
 $NodeById = @{}
 $BigItemByPath = @{}
 
-function Add-LogLine([string]$s) { $tbLog.AppendText(('[{0:HH:mm:ss}] {1}' -f (Get-Date), $s) + "`r`n") }
+function Add-LogLine([string]$s) {
+    $line = ('[{0:HH:mm:ss}] {1}' -f (Get-Date), $s) + "`r`n"
+    $tbLog.AppendText($line); $tbRepLog.AppendText($line)
+}
 
+# Εργασίες Καθαρισμού (δέντρο με ομάδες) και εργασίες Επισκευής (επίπεδη λίστα)
 function Get-LeafNodes { foreach ($g in $tree.Nodes) { foreach ($n in $g.Nodes) { $n } } }
+function Get-RepairNodes { foreach ($n in $treeRep.Nodes) { $n } }
 
 function Update-NodeText($n) {
     $id = [string]$n.Tag
@@ -1633,14 +1706,14 @@ function Add-TaskNode([string]$id, [string]$groupKey, [bool]$checked) {
     $n.Tag = $id
     $n.Checked = $checked
     Update-NodeText $n
-    [void]$GroupNodes[$groupKey].Nodes.Add($n)
+    if ($groupKey -eq 'repair') { [void]$treeRep.Nodes.Add($n) } else { [void]$GroupNodes[$groupKey].Nodes.Add($n) }
     $NodeById[$id] = $n
     $n
 }
 
 function Set-Busy([bool]$b) {
     $script:busy = $b
-    foreach ($c in @($btnClean, $btnScan, $btnFindBig, $btnFindDev, $btnDelSel, $btnHistClear, $flowLeft, $grpOpt, $tbRoot, $btnRoot, $numMin, $btnLang, $btnDiskRefresh)) {
+    foreach ($c in @($btnClean, $btnScan, $btnFindBig, $btnFindDev, $btnDelSel, $btnHistClear, $flowLeft, $grpOpt, $tbRoot, $btnRoot, $numMin, $btnLang, $btnDiskRefresh, $btnRepair)) {
         $c.Enabled = -not $b
     }
     $btnStop.Enabled = $b
@@ -1653,7 +1726,7 @@ function Save-Settings {
             Lang         = $sync.Lang
             Theme        = $script:Theme.Name
             Known        = @($TaskMeta | ForEach-Object { $_.Id })
-            Checked      = @(Get-LeafNodes | Where-Object { $_.Checked } | ForEach-Object { [string]$_.Tag })
+            Checked      = @(@(Get-LeafNodes) + @(Get-RepairNodes) | Where-Object { $_.Checked } | ForEach-Object { [string]$_.Tag })
             Custom       = @($GroupNodes['custom'].Nodes | ForEach-Object { ([string]$_.Tag).Substring(7) })
             ProjectsRoot = $tbProj.Text
             KillList     = $tbKill.Text
@@ -1688,6 +1761,10 @@ function Show-Desc($node) {
         if ($exist.Count -eq 0) { $text += "`r`n" + (L 'desc.none') }
     }
     $tbDesc.Text = $text
+}
+
+function Show-RepairDesc($node) {
+    $tbRepDesc.Text = if ($node) { Get-TaskDesc ([string]$node.Tag) } else { L 'rep.descInitial' }
 }
 
 function Start-Worker([string]$mode, [string[]]$ids) {
@@ -1745,6 +1822,14 @@ function Complete-Worker {
         }
         'disks' {
             $lblStatus.Text = L 'done.disks' $lvDisk.Items.Count
+        }
+        # Οι επισκευές δεν ελευθερώνουν χώρο: χωρίς εγγραφή στο Ιστορικό, μόνο διάρκεια και υπενθυμίσεις
+        'repair' {
+            Invoke-DoneSound
+            $msg = L 'done.repairSummary' ('{0:hh\:mm\:ss}' -f $d.Elapsed)
+            if ($sync.NeedRestart) { $msg += "`n`n" + (L 'done.restart') }
+            $head = if ($d.Cancelled) { L 'done.repairCancel' } else { L 'done.repairOk' }
+            [void][Windows.Forms.MessageBox]::Show($form, "$head`n`n$msg", 'System Optimizer', 'OK', 'Information')
         }
     }
 }
@@ -1861,7 +1946,7 @@ function New-TopRoundedPath([single]$x, [single]$y, [single]$w, [single]$h, [sin
 function Apply-ThemeTo($parent) {
     $T = $script:Theme
     foreach ($ch in $parent.Controls) {
-        if ($ch -eq $header -or $ch -eq $tbLog -or $ch -eq $chart) { continue }
+        if ($ch -eq $header -or $ch -eq $tbLog -or $ch -eq $tbRepLog -or $ch -eq $chart) { continue }
         if ($ch -is [Windows.Forms.Button]) {
             $ch.FlatStyle = 'Flat'
             switch ([string]$ch.Tag) {
@@ -1883,7 +1968,7 @@ function Apply-ThemeTo($parent) {
 
 function Update-Nav {
     $T = $script:Theme
-    $navs = @($btnNavClean, $btnNavBig, $btnNavHist, $btnNavDiag)
+    $navs = @($btnNavClean, $btnNavBig, $btnNavHist, $btnNavDiag, $btnNavRep)   # θέση = αριθμός σελίδας
     for ($i = 0; $i -lt $navs.Count; $i++) {
         $b = $navs[$i]
         if ($i -eq $script:page) {
@@ -1899,11 +1984,11 @@ function Set-Theme($theme) {
     $T = $theme
     $form.BackColor = $T.Bg; $form.ForeColor = $T.Text
     Apply-ThemeTo $form
-    $tbDesc.BackColor = $T.Bg
+    $tbDesc.BackColor = $T.Bg; $tbRepDesc.BackColor = $T.Bg
     $chart.BackColor = $T.Surface
     $btnTheme.Text = if ($T.Name -eq 'Dark') { L 'theme.toLight' } else { L 'theme.toDark' }
     Update-Nav
-    foreach ($n in (Get-LeafNodes)) { Update-NodeText $n }
+    foreach ($n in @(Get-LeafNodes) + @(Get-RepairNodes)) { Update-NodeText $n }
     $lvBig.Invalidate(); $lvHist.Invalidate(); $chart.Invalidate()
     if ($null -ne $script:lastDisks) { Show-DiskHealth $script:lastDisks }   # τα χρώματα των γραμμών ακολουθούν το θέμα
     if ($form.IsHandleCreated) {
@@ -1919,6 +2004,8 @@ function Set-Language([string]$lang) {
     $btnLang.Text = L 'lang.button'; $btnAbout.Text = L 'btn.about'
     $btnTheme.Text = if ($script:Theme.Name -eq 'Dark') { L 'theme.toLight' } else { L 'theme.toDark' }
     $btnNavClean.Text = L 'nav.clean'; $btnNavBig.Text = L 'nav.big'; $btnNavHist.Text = L 'nav.hist'; $btnNavDiag.Text = L 'nav.diag'
+    $btnNavRep.Text = L 'nav.repair'; $lblRepTitle.Text = L 'grp.repair'; $lblRepIntro.Text = L 'rep.intro'
+    $btnRepair.Text = L 'btn.repair'; $grpRepDesc.Text = L 'box.desc'; $grpRepLog.Text = L 'box.log'
     $lblDiskTitle.Text = L 'diag.diskTitle'; $lblDiskHint.Text = L 'diag.diskHint'; $btnDiskRefresh.Text = L 'btn.diskRefresh'
     $lblToolsTitle.Text = L 'diag.toolsTitle'; $lblToolsHint.Text = L 'diag.toolsHint'
     $btnBattery.Text = L 'btn.battery'; $btnMemTest.Text = L 'btn.memtest'
@@ -1948,8 +2035,9 @@ function Set-Language([string]$lang) {
     $tip.SetToolTip($btnLang, (L 'tip.lang'))
     $tip.SetToolTip($btnAbout, (L 'tip.about'))
     foreach ($k in $GroupKeys) { $GroupNodes[$k].Text = (L "grp.$k") + '      ' }   # κενά: αποφυγή "κομμένου" bold κειμένου
-    foreach ($n in (Get-LeafNodes)) { Update-NodeText $n }
+    foreach ($n in @(Get-LeafNodes) + @(Get-RepairNodes)) { Update-NodeText $n }
     Show-Desc $tree.SelectedNode
+    Show-RepairDesc $treeRep.SelectedNode
     if (-not $script:busy) { $lblStatus.Text = L 'status.ready' }
     Update-Free; Update-SelectedTotal; Update-BigTotal; Update-History
     $lvBig.Invalidate(); $lvHist.Invalidate()
@@ -1958,6 +2046,7 @@ function Set-Language([string]$lang) {
 function Show-Page([int]$i) {
     $script:page = $i
     $pageClean.Visible = ($i -eq 0); $pageBig.Visible = ($i -eq 1); $pageHist.Visible = ($i -eq 2); $pageDiag.Visible = ($i -eq 3)
+    $pageRep.Visible = ($i -eq 4)
     Update-Nav
     # Πρώτη επίσκεψη στα Διαγνωστικά: φόρτωση της υγείας των δίσκων
     if ($i -eq 3 -and $null -eq $script:lastDisks -and -not $script:busy) { Start-Worker 'disks' @() }
@@ -2227,6 +2316,7 @@ $btnNavClean.add_Click({ Show-Page 0 })
 $btnNavBig.add_Click({ Show-Page 1 })
 $btnNavHist.add_Click({ Show-Page 2 })
 $btnNavDiag.add_Click({ Show-Page 3 })
+$btnNavRep.add_Click({ Show-Page 4 })
 
 # --- Σελίδα Διαγνωστικά ---
 $btnDiskRefresh.add_Click({ Start-Worker 'disks' @() })
@@ -2353,9 +2443,7 @@ $btnClean.add_Click({
     $warn = @()
     if ($ids -contains 'killapps') { $warn += L 'warn.kill' }
     if ($ids -contains 'dism') { $warn += L 'warn.dism' }
-    if (@($ids | Where-Object { 'dismrestore', 'sfc', 'chkdsk', 'defrag' -contains $_ }).Count) { $warn += L 'warn.repair' }
     if ($ids -contains 'hiberoff') { $warn += L 'warn.hiber' }
-    if ($ids -contains 'netreset') { $warn += L 'warn.net' }
     if ($ids -contains 'wsl') { $warn += L 'warn.wsl' }
     if ($ids -contains 'windowsold') { $warn += L 'warn.winold' }
     if (@($ids | Where-Object { $_ -like 'custom:*' }).Count) { $warn += L 'warn.custom' }
@@ -2366,6 +2454,27 @@ $btnClean.add_Click({
     $DoneIds.Clear()
     foreach ($n in (Get-LeafNodes)) { Update-NodeText $n }
     Start-Worker 'clean' $ids
+})
+
+# --- Σελίδα Επισκευή & Συντήρηση ---
+$treeRep.add_BeforeCheck({ param($s, $e) if ($script:busy) { $e.Cancel = $true } })
+$treeRep.add_AfterSelect({ param($s, $e) Show-RepairDesc $e.Node })
+
+$btnRepair.add_Click({
+    $ids = @(Get-RepairNodes | Where-Object { $_.Checked } | ForEach-Object { [string]$_.Tag })
+    if ($ids.Count -eq 0) {
+        [void][Windows.Forms.MessageBox]::Show($form, (L 'msg.noTasks'), 'System Optimizer', 'OK', 'Information')
+        return
+    }
+    $list = ($ids | ForEach-Object { '•  ' + $TaskNames[$_] }) -join "`n"
+    $warn = @(L 'warn.repair')
+    if ($ids -contains 'netreset') { $warn += L 'warn.net' }
+    $r = [Windows.Forms.MessageBox]::Show($form, (L 'confirm.tasks' $list ($warn -join "`n")), (L 'confirm.title'), 'YesNo', 'Question')
+    if ($r -ne 'Yes') { return }
+    Save-Settings
+    foreach ($id in $ids) { [void]$DoneIds.Remove($id) }
+    foreach ($n in (Get-RepairNodes)) { Update-NodeText $n }
+    Start-Worker 'repair' $ids
 })
 
 # --- Σελίδα Μεγάλα αρχεία ---
@@ -2544,6 +2653,7 @@ $btnLog.add_Click({
 
 $form.add_Shown({
     try { $split.SplitterDistance = P 480 } catch { }
+    try { $splitRep.SplitterDistance = P 480 } catch { }
     Set-Theme $script:Theme
     Show-Page 0
     Add-LogLine (L 'log.ready')

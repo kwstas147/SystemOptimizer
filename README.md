@@ -27,7 +27,7 @@
 ## Χαρακτηριστικά
 
 - **34 εργασίες καθαρισμού σε 5 ομάδες**, με αναλυτική περιγραφή για καθεμία.
-- **Επισκευή & Συντήρηση**: DISM RestoreHealth, `sfc /scannow`, `chkdsk /scan`, `defrag /O` (TRIM σε SSD, ανασυγκρότηση σε HDD) και επαναφορά δικτύου, με τα αποτελέσματα στο αρχείο καταγραφής.
+- **Σελίδα Επισκευή**: DISM RestoreHealth, `sfc /scannow`, `chkdsk /scan`, `defrag /O` (TRIM σε SSD, ανασυγκρότηση σε HDD) και επαναφορά δικτύου, με τα αποτελέσματα στο αρχείο καταγραφής.
 - **Διαγνωστικά**: υγεία των δίσκων από τα S.M.A.R.T. (φθορά SSD, θερμοκρασία, ώρες λειτουργίας, σφάλματα), αναφορά μπαταρίας και έλεγχος μνήμης RAM.
 - **Ανάλυση DISM στη σάρωση**: πόσα πακέτα μπορούν να αφαιρεθούν και αν τα Windows συνιστούν καθαρισμό.
 - **Σάρωση μεγέθους**: βλέπετε πόσο χώρο πιάνει κάθε επιλογή πριν διαγράψετε οτιδήποτε.
@@ -65,7 +65,7 @@
 </details>
 
 <details>
-<summary><b>Επισκευή & Συντήρηση</b> (5 εργασίες)</summary>
+<summary><b>Επισκευή & Συντήρηση</b> (5 εργασίες, στη σελίδα «Επισκευή»)</summary>
 
 | Εργασία | Προεπ. | Σημείωση |
 |---|:---:|---|
@@ -241,7 +241,7 @@ Development tools quietly fill your disk: Gradle caches, build folders in Flutte
 ### Features
 
 - **34 clean-up tasks in 5 groups** (Windows, IDEs, Development, Browsers, Apps), each with a detailed description.
-- **Repair & maintenance**: DISM RestoreHealth, `sfc /scannow`, `chkdsk /scan`, `defrag /O` (TRIM on SSDs, defragmentation on HDDs) and network reset, with the results in the log.
+- **Repair page**: DISM RestoreHealth, `sfc /scannow`, `chkdsk /scan`, `defrag /O` (TRIM on SSDs, defragmentation on HDDs) and network reset, with the results in the log.
 - **Diagnostics**: drive health from S.M.A.R.T. (SSD wear, temperature, power-on hours, errors), battery report and RAM test.
 - **DISM analysis in the scan**: how many packages can be removed and whether Windows recommends a clean-up.
 - **Size scan**: see how much space each option takes before deleting anything.
