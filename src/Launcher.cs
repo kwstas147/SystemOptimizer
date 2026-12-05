@@ -19,8 +19,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("Ultimate System Optimizer")]
 [assembly: AssemblyDescription("Windows cleanup tool")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Kwstas (kwstas147). MIT License.")]
-[assembly: AssemblyVersion("7.0.0.0")]
-[assembly: AssemblyFileVersion("7.0.0.0")]
+[assembly: AssemblyVersion("7.1.0.0")]
+[assembly: AssemblyFileVersion("7.1.0.0")]
 
 static class Launcher
 {

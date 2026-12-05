@@ -1968,7 +1968,7 @@ function Show-Page([int]$i) {
 #  Το κείμενο της άδειας είναι ενσωματωμένο, ώστε να συνοδεύει
 #  και το αυτόνομο .exe (απαίτηση της MIT και της CC BY 4.0).
 # ============================================================
-$AppVersion = '7.0'
+$AppVersion = '7.1'
 $RepoUrl    = 'https://github.com/kwstas147/SystemOptimizer'
 $IconUrl    = 'https://icon-icons.com/icon/cleaner-brom/53211'
 $CcByUrl    = 'https://creativecommons.org/licenses/by/4.0/'
