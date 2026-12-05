@@ -7,7 +7,7 @@
 ; ιστορικό και log στο %LOCALAPPDATA%\SystemOptimizer.
 
 #define AppName      "Ultimate System Optimizer"
-#define AppVersion   "7.1"
+#define AppVersion   "8.0"
 #define AppPublisher "Kwstas (kwstas147)"
 #define AppUrl       "https://github.com/kwstas147/SystemOptimizer"
 #define AppExe       "SystemOptimizer.exe"

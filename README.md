@@ -6,7 +6,7 @@
 
 **Καθαρισμός Windows για developers, με γραφικό περιβάλλον: διαλέγετε με κουτάκια τι θα καθαριστεί.**
 
-![Version](https://img.shields.io/badge/version-7.1-2ea44f)
+![Version](https://img.shields.io/badge/version-8.0-2ea44f)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
 ![Languages](https://img.shields.io/badge/UI-Ελληνικά%20%7C%20English-555)
@@ -36,7 +36,9 @@
 - **Ιστορικό**: γράφημα και λίστα με τον χώρο που ελευθερώθηκε σε κάθε καθαρισμό.
 - **Ασφαλής σειρά εκτέλεσης**: ο τερματισμός εφαρμογών τρέχει πρώτος και οι αργές εργασίες (DISM, SFC, WSL, defrag) τελευταίες. Το DISM RestoreHealth τρέχει πριν από το SFC και το defrag στο τέλος. Ο καθαρισμός σταματά οποιαδήποτε στιγμή.
 - **Προειδοποιήσεις** πριν από ενέργειες που δεν αναιρούνται (Windows.old, τερματισμός εφαρμογών, DISM, WSL, browsers).
-- **Δίγλωσσο περιβάλλον** (Ελληνικά / English) και **φωτεινό / σκοτεινό θέμα**.
+- **Δύο εμφανίσεις**: «Κλασική» (φωτεινή ή σκοτεινή) και «Τερματικό» (πράσινη οθόνη φωσφόρου με γραμμές CRT). Δίγλωσσο περιβάλλον (Ελληνικά / English).
+- **Αρχική σελίδα** με ελεύθερο χώρο, εκτίμηση, τελευταίο καθαρισμό και υγεία του δίσκου, πλευρικό μενού, καταγραφή σε συρτάρι (Ctrl+L) και συντομεύσεις πληκτρολογίου.
+- **Πρόοδος στη γραμμή εργασιών** και ειδοποίηση των Windows όταν τελειώσει ένας καθαρισμός ενώ δουλεύετε σε άλλο παράθυρο.
 - **Αρχείο καταγραφής** με κάθε διαγραφή, για πλήρη διαφάνεια.
 - Αποθηκεύει τις επιλογές σας για την επόμενη φορά.
 
@@ -142,7 +144,7 @@
 ## Εγκατάσταση και εκκίνηση
 
 **Επιλογή Α: εγκατάσταση (προτείνεται)**
-1. Κατεβάστε το `SystemOptimizer-Setup-7.1.exe` από τα [Releases](https://github.com/kwstas147/SystemOptimizer/releases).
+1. Κατεβάστε το `SystemOptimizer-Setup-8.0.exe` από τα [Releases](https://github.com/kwstas147/SystemOptimizer/releases).
 2. Τρέξτε το και ακολουθήστε τον οδηγό (ελληνικά ή αγγλικά).
 
 Η εφαρμογή εγκαθίσταται στο `C:\Program Files\Ultimate System Optimizer`, με συντόμευση στο μενού Έναρξη (και προαιρετικά στην επιφάνεια εργασίας). Εμφανίζεται στις **Ρυθμίσεις → Εφαρμογές → Εγκατεστημένες εφαρμογές**, απ' όπου γίνεται και η απεγκατάσταση. Κατά την απεγκατάσταση σας ρωτά αν θέλετε να διαγραφούν και οι ρυθμίσεις και το ιστορικό σας.
@@ -165,18 +167,22 @@ cd SystemOptimizer
 
 ## Χρήση
 
-1. **Καθαρισμός**: τικάρετε ό,τι θέλετε. Πατήστε «Σάρωση μεγέθους» για να δείτε τα μεγέθη και μετά ξεκινήστε τον καθαρισμό.
-2. **Μεγάλα αρχεία & node_modules**: επιλέξτε φάκελο και ελάχιστο μέγεθος, κάντε αναζήτηση, τικάρετε και διαγράψτε.
-3. **Ιστορικό**: δείτε πόσο χώρο έχετε κερδίσει συνολικά.
-4. **Ρυθμίσεις**: ορίστε τον φάκελο των projects, τη λίστα εφαρμογών προς τερματισμό και τον φάκελο αναζήτησης.
-5. **Σχετικά** (κουμπί στην κεφαλίδα): έκδοση, άδεια χρήσης, αναφορές και αποποίηση ευθύνης.
+1. **Αρχική**: ελεύθερος χώρος, εκτίμηση του χώρου που μπορεί να ελευθερωθεί, τελευταίος καθαρισμός, υγεία δίσκου και γρήγορες ενέργειες.
+2. **Καθαρισμός**: ενεργοποιήστε τους διακόπτες όσων θέλετε. Το βελάκι κάθε γραμμής δείχνει τι διαγράφεται και ποιοι φάκελοι υπάρχουν. Πατήστε «Σάρωση μεγέθους» για να δείτε τα μεγέθη και μετά ξεκινήστε τον καθαρισμό.
+3. **Επισκευή**: έλεγχοι και επισκευές των Windows (SFC, DISM κ.ά.). Εκτελούνται χωριστά από τον καθαρισμό.
+4. **Μεγάλα αρχεία & node_modules**: επιλέξτε φάκελο και ελάχιστο μέγεθος, κάντε αναζήτηση, τικάρετε και διαγράψτε.
+5. **Ιστορικό**: δείτε πόσο χώρο έχετε κερδίσει συνολικά.
+6. **Διαγνωστικά**: υγεία και φθορά των δίσκων, αναφορά μπαταρίας και έλεγχος μνήμης.
+7. **Ρυθμίσεις** (κουμπί στη σελίδα Καθαρισμός): ορίστε τον φάκελο των projects και τη λίστα εφαρμογών προς τερματισμό.
+8. **Εμφάνιση, γλώσσα, Σχετικά**: κάτω αριστερά στο πλευρικό μενού.
+9. **Συντομεύσεις**: Ctrl+1…6 σελίδες, Ctrl+Enter εκτέλεση, F5 σάρωση / αναζήτηση / ανανέωση, Ctrl+L καταγραφή, Esc διακοπή.
 
 ## Αρχεία που δημιουργούνται
 
 | Αρχείο | Περιεχόμενο |
 |---|---|
 | `optimizer_log.txt` | Αναλυτικό log κάθε καθαρισμού |
-| `SystemOptimizer.settings.json` | Επιλογές, γλώσσα, θέμα, ρυθμίσεις |
+| `SystemOptimizer.settings.json` | Επιλογές, γλώσσα, εμφάνιση, θέση παραθύρου, ρυθμίσεις |
 | `SystemOptimizer.history.json` | Ιστορικό καθαρισμών |
 
 - **Εγκατεστημένη εφαρμογή:** στο `%LOCALAPPDATA%\SystemOptimizer`. Ο φάκελος της εφαρμογής στο Program Files δεν περιέχει ποτέ δεδομένα χρήστη.
@@ -250,7 +256,9 @@ Development tools quietly fill your disk: Gradle caches, build folders in Flutte
 - **History**: chart and list of the space freed by each clean-up.
 - **Safe execution order**: closing apps runs first and slow tasks (DISM, SFC, WSL, defrag) run last. DISM RestoreHealth runs before SFC and defrag runs at the very end. You can stop at any time.
 - **Warnings** before actions that cannot be undone (Windows.old, closing apps, DISM, WSL, browsers).
-- **Bilingual UI** (Ελληνικά / English) and **light / dark theme**.
+- **Two looks**: "Classic" (light or dark) and "Terminal" (green phosphor screen with CRT scanlines). Bilingual UI (Ελληνικά / English).
+- **Home page** with free space, estimate, last clean-up and drive health, a sidebar, a log drawer (Ctrl+L) and keyboard shortcuts.
+- **Taskbar progress** and a Windows notification when a clean-up finishes while you work in another window.
 - **Detailed log** of every deletion, and your choices are remembered.
 
 ### Requirements
@@ -261,7 +269,7 @@ Development tools quietly fill your disk: Gradle caches, build folders in Flutte
 
 ### Getting started
 
-**Option A: installer (recommended).** Download `SystemOptimizer-Setup-7.1.exe` from [Releases](https://github.com/kwstas147/SystemOptimizer/releases) and run it. The app is installed in `C:\Program Files\Ultimate System Optimizer` with a Start menu shortcut (and an optional desktop shortcut). It appears in **Settings → Apps → Installed apps**, where you can uninstall it. The uninstaller asks whether to delete your settings and history as well.
+**Option A: installer (recommended).** Download `SystemOptimizer-Setup-8.0.exe` from [Releases](https://github.com/kwstas147/SystemOptimizer/releases) and run it. The app is installed in `C:\Program Files\Ultimate System Optimizer` with a Start menu shortcut (and an optional desktop shortcut). It appears in **Settings → Apps → Installed apps**, where you can uninstall it. The uninstaller asks whether to delete your settings and history as well.
 
 **Option B: portable executable.** Download `SystemOptimizer.exe` to any folder, double-click it and accept the UAC prompt. The `.exe` contains the script and needs no other files or installation.
 
@@ -275,7 +283,17 @@ cd SystemOptimizer
 
 > `SystemOptimizer.ps1` is saved as **UTF-8 with BOM**. Keep that encoding when editing it, or the Greek text will break in PowerShell 5.1.
 
-The **About** button in the header shows the version, license, credits and disclaimer.
+### Usage
+
+1. **Home**: free space, an estimate of what can be freed, last clean-up, drive health and quick actions.
+2. **Clean-up**: switch on the tasks you want. The arrow on each row shows what gets deleted and which folders exist. Press "Scan sizes" to see the sizes, then start the clean-up.
+3. **Repair**: Windows checks and repairs (SFC, DISM and more), run separately from the clean-up.
+4. **Large files & node_modules**: pick a folder and a minimum size, search, tick and delete.
+5. **History**: see how much space you have freed in total.
+6. **Diagnostics**: drive health and wear, battery report and memory test.
+7. **Settings** (button on the Clean-up page): set the projects folder and the list of apps to close.
+8. **Look, language, About**: bottom left of the sidebar.
+9. **Shortcuts**: Ctrl+1…6 pages, Ctrl+Enter run, F5 scan / search / refresh, Ctrl+L log, Esc stop.
 
 ### Building the .exe
 
